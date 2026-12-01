@@ -153,7 +153,7 @@ footer .wrap { padding-block: 28px 40px; font-size: 12px; color: var(--muted); d
       <div class="trips" id="trips"></div>
     </section>
 
-    <p class="note">These are real one-way prices found on seats.aero on November 30, 2026. The exact flights will likely be gone by the time you earn your bonus, but these programs open seats on these routes again and again. Taxes and fees are extra and shown as of the last search.</p>
+    <p class="note">These are real one-way prices found on seats.aero on December 1, 2026. The exact flights will likely be gone by the time you earn your bonus, but these programs open seats on these routes again and again. Taxes and fees are extra and shown as of the last search.</p>
 
     <aside class="rove-band" aria-labelledby="rove-h">
       <div>
@@ -185,7 +185,7 @@ footer .wrap { padding-block: 28px 40px; font-size: 12px; color: var(--muted); d
 
 <footer>
   <div class="wrap">
-    <span>Award prices from seats.aero, November 2026. Transfer partners as of October 2026 and subject to change. Some links are referral links.</span>
+    <span>Award prices from seats.aero, December 2026. Transfer partners as of October 2026 and subject to change. Some links are referral links.</span>
     <span>© 2026 Travel Sergeant · travelsergeant.com</span>
   </div>
 </footer>
@@ -220,7 +220,7 @@ const XFER = {
   'Singapore KrisFlyer': { amex: 1, chase: 1, capitalone: 1, citi: 1 },
   'Lufthansa Miles & More': { rove: 1 }
 };
-// Cheapest one-way seat seen on seats.aero, Nov 30 2026:
+// Cheapest one-way seat seen on seats.aero, Dec 1 2026:
 // [program, miles out, taxes out USD, route, airline, nonstop, miles back (0 = none seen), taxes back]
 const D = {
   economy: {
@@ -231,7 +231,7 @@ const D = {
     'Europe': [
       ['Virgin Atlantic', 6000, 162, 'Boston, New York, Washington or Toronto → London', 'Virgin Atlantic', 1, 6000, 275]],
     'Oceania': [
-      ['American AAdvantage', 40000, 26, 'LA, San Francisco, Dallas or New York → Sydney', 'Qantas', 1, 35000, 91],
+      ['American AAdvantage', 40000, 26, 'LA, San Francisco, Dallas or New York → Sydney', 'Qantas', 1, 35000, 92],
       ['Qatar Avios', 25750, 0, 'San Francisco → Fiji', 'Fiji Airways', 1, 25750, 0],
       ['Alaska Atmos Rewards', 30000, 26, 'LA or Seattle → Tahiti', 'Air Tahiti Nui', 1, 30000, 79],
       ['Flying Blue', 30000, 132, 'LA → Tahiti', 'Air France', 1, 30000, 181],
@@ -243,7 +243,7 @@ const D = {
     'Africa': [
       ['Flying Blue', 25000, 161, 'Boston → Casablanca', 'Air France', 0, 25000, 216],
       ['Qatar Avios', 20750, 0, 'New York, Washington or Toronto → Casablanca', 'Royal Air Maroc', 1, 20750, 0],
-      ['American AAdvantage', 22500, 20, 'LA, Miami, New York, Washington or Toronto → Casablanca', 'Royal Air Maroc', 1, 22500, 81],
+      ['American AAdvantage', 22500, 6, 'LA, Miami, New York, Washington or Toronto → Casablanca', 'Royal Air Maroc', 1, 22500, 341],
       ['Alaska Atmos Rewards', 22500, 77, 'Montreal → Casablanca', 'Royal Air Maroc', 1, 22500, 56]]
   },
   premium: {
@@ -255,7 +255,7 @@ const D = {
     'Europe': [
       ['Virgin Atlantic', 10500, 291, 'Washington, New York or Toronto → London', 'Virgin Atlantic', 1, 0, 0],
       ['Iberia Avios', 29500, 111, 'Chicago or New York → Madrid', 'Iberia', 1, 0, 0],
-      ['Flying Blue', 40000, 220, 'Chicago or Miami → Paris, Rome, Madrid or Amsterdam', 'Air France', 1, 0, 0],
+      ['Flying Blue', 30000, 219, 'Chicago or Miami → Paris, Rome, Madrid or Amsterdam', 'Air France', 1, 0, 0],
       ['Lufthansa Miles & More', 12097, 779, 'Phoenix → Munich', 'Lufthansa', 1, 0, 0]],
     'Oceania': [
       ['Alaska Atmos Rewards', 40000, 26, 'LA → Tahiti', 'Air Tahiti Nui', 1, 40000, 79],
@@ -269,21 +269,21 @@ const D = {
     'Africa': [
       ['Flying Blue', 40000, 250, 'Washington, Boston or New York → Casablanca', 'Air France', 0, 40000, 310],
       ['United MileagePlus', 55000, 6, 'Washington or Newark → Accra, Cape Town or Johannesburg', 'United', 1, 55000, 52],
-      ['Aeroplan', 55698, 58, 'Montreal → Casablanca', 'Air Canada', 1, 56264, 36],
+      ['Aeroplan', 55698, 58, 'Montreal → Casablanca', 'Air Canada', 1, 56239, 36],
       ['Delta SkyMiles', 75000, 18, 'New York or Atlanta → Dakar, Accra or Lagos', 'Delta', 1, 0, 0]]
   },
   business: {
     'Asia': [
       ['American AAdvantage', 119000, 6, 'LA or San Francisco → Seoul', 'Alaska', 0, 60000, 42],
-      ['Alaska Atmos Rewards', 75000, 63, 'Seattle, San Francisco, LA or Vancouver → Manila', 'Philippine Airlines', 1, 75000, 59],
-      ['Flying Blue', 317000, 684, 'Vancouver → Seoul', 'Korean Air', 1, 0, 0],
-      ['Avianca LifeMiles', 83220, 29, 'Seattle or San Francisco → Taipei', 'EVA Air', 1, 83220, 65],
+      ['Alaska Atmos Rewards', 75000, 26, 'Seattle, San Francisco, LA or Vancouver → Manila', 'Philippine Airlines', 1, 75000, 53],
+      ['Flying Blue', 115000, 683, 'Vancouver → Seoul', 'Korean Air', 1, 0, 0],
+      ['Avianca LifeMiles', 83220, 29, 'Seattle or San Francisco → Taipei', 'EVA Air', 1, 83220, 54],
       ['Aeroplan', 85000, 81, 'Seattle or San Francisco → Tokyo, Seoul, Shanghai or Taipei', 'EVA Air or ANA', 1, 85000, 109],
       ['United MileagePlus', 88000, 55, 'San Francisco, Washington, New York or Chicago → India', 'Lufthansa or United', 0, 88000, 62]],
     'Europe': [
       ['Iberia Avios', 40500, 133, 'New York, Boston, Washington, Chicago or Toronto → Madrid', 'Iberia', 1, 40500, 169],
-      ['Alaska Atmos Rewards', 45000, 26, 'Boston, New York, Washington or Toronto → London or Dublin', 'American, BA or Aer Lingus', 1, 45000, 987],
-      ['Flying Blue', 74000, 348, 'Seattle → Paris, Amsterdam, Copenhagen, London or Madrid', 'Air France', 1, 0, 0],
+      ['Alaska Atmos Rewards', 45000, 26, 'Boston, New York, Washington or Toronto → London or Dublin', 'American, BA or Aer Lingus', 1, 45000, 984],
+      ['Flying Blue', 105500, 348, 'Seattle → Paris, Amsterdam, Copenhagen, London or Madrid', 'Air France', 1, 0, 0],
       ['Lufthansa Miles & More', 33017, 1016, 'Frankfurt → Toronto (return leg)', 'Lufthansa or Air Canada', 1, 0, 0]],
     'Oceania': [
       ['Alaska Atmos Rewards', 60000, 26, 'LA → Tahiti', 'Air Tahiti Nui', 1, 60000, 79],
@@ -302,16 +302,16 @@ const D = {
   },
   first: {
     'Asia': [
-      ['American AAdvantage', 100000, 11, 'Miami, LA, Washington, Newark or Seattle → Tokyo', 'JAL', 0, 100000, 61],
+      ['American AAdvantage', 100000, 6, 'Miami, LA, Washington, Newark or Seattle → Tokyo', 'JAL', 0, 100000, 61],
       ['Aeroplan', 150000, 61, 'New York, Vancouver, Toronto or San Francisco → Delhi or Mumbai', 'Air India', 1, 150000, 93]],
     'Europe': [
       ['Alaska Atmos Rewards', 67500, 1004, 'New York or Boston → London', 'American', 1, 67500, 1121],
-      ['American AAdvantage', 85000, 1688, 'Denver, Las Vegas, Phoenix, Atlanta, New York or Orlando → London', 'American', 1, 85000, 1101],
+      ['American AAdvantage', 85000, 1684, 'Denver, Las Vegas, Phoenix, Atlanta, New York or Orlando → London', 'American', 1, 85000, 1110],
       ['Qatar Avios', 93500, 0, 'Atlanta → London', 'British Airways', 1, 93500, 0],
       ['Singapore KrisFlyer', 172000, 0, 'New York → Frankfurt', 'Singapore Airlines', 1, 172000, 0],
       ['Lufthansa Miles & More', 95986, 1281, 'Frankfurt → New York (return leg)', 'Lufthansa', 1, 0, 0]],
     'Oceania': [
-      ['American AAdvantage', 110000, 33, 'New York or Dallas → Sydney', 'Qantas', 1, 110000, 98],
+      ['American AAdvantage', 110000, 34, 'New York or Dallas → Sydney', 'Qantas', 1, 110000, 98],
       ['Alaska Atmos Rewards', 130000, 55, 'Dallas → Sydney', 'Qantas', 1, 130000, 144]],
     'South America': [
       ['American AAdvantage', 175000, 11, 'Dallas → Buenos Aires', 'American', 0, 110000, 37]],
