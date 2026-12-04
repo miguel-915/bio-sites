@@ -55,6 +55,20 @@ h2 .gold { color: #B08A1E; }
 .contact p { margin: 0; font-size: 15.5px; line-height: 1.6; }
 .contact a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--brass); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 footer .wrap { padding-block: 28px 40px; font-size: 12px; color: var(--muted); display: grid; gap: 6px; }
+@media print {
+  @page { size: A4; margin: 9mm; }
+  .masthead, .langsw, footer, .actions .btn { display: none !important; }
+  body { background: #fff; }
+  main { padding: 0; max-width: none; }
+  section { margin-bottom: 14px; }
+  h1 { font-size: 30px; }
+  h2 { font-size: 19px; margin-bottom: 8px; }
+  p, li { font-size: 12.5px; line-height: 1.45; }
+  .stat b { font-size: 21px; }
+  .stat { padding: 10px 8px; }
+  .card, .contact { padding: 14px 16px; }
+  .contact a.mail { font-size: 17px; }
+}
 @media (max-width: 760px) { .mast nav .stdnav { display: none; } }
 </style>
 </head>
@@ -112,8 +126,8 @@ footer .wrap { padding-block: 28px 40px; font-size: 12px; color: var(--muted); d
     </section>
     <section>
       <div class="actions">
-        <a class="btn" href="/media-kit/travel-sergeant-media-kit-2026.pdf" download>Download the PDF</a>
-        <p>One page, print ready. This page always carries the current numbers.</p>
+        <button class="btn" type="button" onclick="window.print()">Download the PDF</button>
+        <p>One page. This page always carries the current numbers.</p>
       </div>
     </section>
     <section class="contact">
