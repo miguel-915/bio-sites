@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Top 20 Data Center Projects in the US | Rueda Jobs</title>
+<meta name="description" content="The 20 biggest data center projects in the United States by power capacity, who is building them, and where they stand, from Rueda Jobs.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23bc4309'/><text x='50' y='68' font-size='58' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>R</text></svg>">
+<style>
+  :root{
+    --charcoal:#1d1a17;
+    --charcoal2:#2a2521;
+    --accent:#bc4309;
+    --accent-dark:#9a3607;
+    --paper:#faf7f3;
+    --card:#ffffff;
+    --line:#ddd3c8;
+    --muted:#5c554d;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Arial,Helvetica,sans-serif;background:var(--paper);color:var(--charcoal);line-height:1.5}
+  a{color:var(--accent)}
+  .stripe{height:8px;background:repeating-linear-gradient(45deg,var(--accent) 0 18px,var(--charcoal) 18px 36px)}
+  header{background:var(--charcoal);color:#fff}
+  .head-in{max-width:1060px;margin:0 auto;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{font-size:30px;font-weight:900;letter-spacing:.5px;text-transform:uppercase}
+  .brand span{color:#f58a4c}
+  .brand small{display:block;font-size:12px;font-weight:700;letter-spacing:2.5px;color:#cfc6ba;text-transform:uppercase}
+  .social{display:flex;gap:10px}
+  .social a{display:flex;align-items:center;justify-content:center;width:38px;height:38px;background:var(--accent);border-radius:4px}
+  .social a:hover{background:var(--accent-dark)}
+  .social svg{width:20px;height:20px;fill:#fff}
+  .hero{max-width:1060px;margin:0 auto;padding:44px 20px 8px}
+  .hero h1{font-size:42px;line-height:1.12;font-weight:900;max-width:720px}
+  .hero p{margin-top:14px;font-size:18px;color:var(--muted);max-width:640px}
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+  .btn{display:inline-block;padding:15px 26px;font-size:17px;font-weight:800;text-decoration:none;border-radius:4px;border:2px solid var(--charcoal)}
+  .btn-fill{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn-fill:hover{background:var(--accent-dark)}
+  .btn-line{background:transparent;color:var(--charcoal)}
+  .btn-line:hover{background:var(--charcoal);color:#fff}
+  section{max-width:1060px;margin:0 auto;padding:38px 20px}
+  h2{font-size:28px;font-weight:900;margin-bottom:8px}
+  .sub{color:var(--muted);max-width:640px;margin-bottom:22px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .step{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--accent);padding:18px;border-radius:4px}
+  .step b{display:block;font-size:15px;margin-bottom:6px}
+  .step .n{font-size:26px;font-weight:900;color:var(--accent)}
+  .step p{color:var(--muted);font-size:15px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+  .tile{background:var(--card);border:1px solid var(--line);padding:13px 15px;font-weight:700;border-radius:4px}
+  form{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:24px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:640px){.grid{grid-template-columns:1fr}.hero h1{font-size:32px}}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field.full{grid-column:1 / -1}
+  label{font-weight:700;font-size:14px}
+  label .req{color:var(--accent)}
+  input[type=text],input[type=tel],input[type=email],select,textarea{padding:11px 12px;border:1px solid #b9ac9c;border-radius:4px;font-size:16px;font-family:inherit;background:#fff;width:100%}
+  textarea{min-height:90px;resize:vertical}
+  .checks{display:flex;flex-wrap:wrap;gap:8px}
+  .checks label{display:flex;align-items:center;gap:7px;font-weight:400;font-size:14px;border:1px solid var(--line);border-radius:20px;padding:7px 13px;cursor:pointer;background:#fff}
+  .checks input{accent-color:var(--accent)}
+  .radios{display:flex;flex-wrap:wrap;gap:8px}
+  .radios label{display:flex;align-items:center;gap:7px;font-weight:400;font-size:14px;border:1px solid var(--line);border-radius:20px;padding:7px 13px;cursor:pointer;background:#fff}
+  .radios input{accent-color:var(--accent)}
+  .fsec{font-size:16px;font-weight:900;text-transform:uppercase;letter-spacing:1px;margin:22px 0 4px;color:var(--charcoal)}
+  .fsec:first-child{margin-top:0}
+  .submit{margin-top:24px;background:var(--accent);color:#fff;border:none;padding:15px 30px;font-size:17px;font-weight:800;border-radius:4px;cursor:pointer;width:100%}
+  .submit:hover{background:var(--accent-dark)}
+  .fineprint{font-size:13px;color:var(--muted);margin-top:12px}
+  .thanks{display:none;background:#eef7ee;border:1px solid #9dc49d;border-radius:4px;padding:22px;font-size:16px}
+  .photo{width:100%;height:auto;display:block;border-radius:4px;border:1px solid var(--line);margin:0 0 22px}
+  .photo-hero{margin:30px 0 0}
+  .dc h3{font-size:20px;font-weight:900;margin:26px 0 6px}
+  .dc h3:first-child{margin-top:0}
+  .costs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:640px){.costs{grid-template-columns:1fr}}
+  .cost{padding:22px;border-radius:4px;border:1px solid var(--line);background:var(--card)}
+  .cost.dark{background:var(--charcoal);color:#fff;border-color:var(--charcoal)}
+  .cost h3{font-size:19px;margin-bottom:8px}
+  .cost p{font-size:15px;color:var(--muted)}
+  .cost.dark p{color:#cfc6ba}
+  footer{background:var(--charcoal);color:#cfc6ba;margin-top:20px}
+  .foot-in{max-width:1060px;margin:0 auto;padding:28px 20px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+  footer .brand{color:#fff;font-size:22px}
+  footer a{color:#f58a4c;text-decoration:none}
+</style>
+<style>
+.rank{counter-reset:item;display:grid;gap:10px}
+.rank .row{display:flex;gap:14px;background:#fffdf9;border:2px solid #e0d5bf;border-radius:10px;padding:13px 16px}
+.rank .num{font-size:1.5rem;font-weight:900;color:#bc4309;min-width:38px}
+.rank .row b{font-size:1.08rem}
+.rank .row p{margin:3px 0 0}
+.tag{display:inline-block;background:#221c15;color:#fdf8ee;border-radius:99px;font-size:.78rem;font-weight:700;padding:2px 10px;margin-left:8px;vertical-align:2px}
+.tag.run{background:#1d6b35}
+.tag.build{background:#bc4309}
+.gw{font-weight:800;color:#bc4309}
+.src{color:#6d5c43;font-size:.9rem;margin-top:14px}
+.backlink{font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-in">
+    <div class="brand">Rueda <span>Jobs</span><small>Skilled trades</small></div>
+    <div class="social">
+      <a href="https://www.instagram.com/ruedajobs" target="_blank" rel="noopener" aria-label="Rueda Jobs on Instagram">
+        <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-10.4a1.4 1.4 0 1 0 0-2.9 1.4 1.4 0 0 0 0 2.9z"/></svg>
+      </a>
+      <a href="https://www.tiktok.com/@ruedatravel" target="_blank" rel="noopener" aria-label="Rueda Jobs on TikTok">
+        <svg viewBox="0 0 24 24"><path d="M16.6 3c.4 2.1 1.8 3.6 4 3.9v3c-1.6 0-3-.5-4-1.3v6.6a5.9 5.9 0 1 1-5.9-5.9c.3 0 .7 0 1 .1v3.1a2.8 2.8 0 1 0 1.9 2.7V3h3z"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="stripe"></div>
+</header>
+<main>
+<section>
+  <h1 style="font-size:2rem;margin:0 0 8px">Top 20 data center projects</h1>
+  <p>The biggest data center builds in the country, ranked by power capacity. Every one of these projects runs on trades labor: electricians, concrete crews, welders, HVAC, and operators by the thousand. Two of them sit in the El Paso area, and the contractors hiring for those are listed on our <a href="index.html#data-center-jobs">home page</a>.</p>
+  <div class="rank">
+    <div class="row"><div class="num">1</div><div><b>PORTS-Pike</b> · Piketon, OH · SB Energy / OpenAI<span class="tag ann">Announced</span><p><span class="gw">8 GW</span> of capacity.</p><p>8 GW of IT load at full build, starting with 4.25 GW. Phases start in 2028.</p></div></div>
+    <div class="row"><div class="num">2</div><div><b>Nexus Data Centers</b> · Hubbard, TX<span class="tag build">Completion expected October 2027</span><p><span class="gw">7.7 GW</span> of capacity.</p><p>Capacity estimated at 7.7 gigawatts by the Data Center Index.</p></div></div>
+    <div class="row"><div class="num">3</div><div><b>Hyperion</b> · Richland Parish, LA · Meta<span class="tag build">Under construction</span><p><span class="gw">5 GW</span> of capacity.</p><p>5 GW when fully built, $50B+.</p></div></div>
+    <div class="row"><div class="num">4</div><div><b>Project Camellia</b> · Effingham County, GA · OpenAI<span class="tag ann">Announced</span><p><span class="gw">3.2 GW</span> of capacity.</p><p>3.2 GW, $20B. The power contract is approved and the site plan is still pending.</p></div></div>
+    <div class="row"><div class="num">5</div><div><b>Project Jupiter</b> · Doña Ana County, NM · BorderPlex Digital / STACK / Oracle, OpenAI<span class="tag build">Under construction</span><p><span class="gw">2.2 GW</span> of capacity.</p><p>About 2.2 GW, with a $165B bond authorization. Its air permit hearing was December 7, 2026. This is one of the two big projects in the El Paso area, and the contractors hiring for it are listed on our home page.</p></div></div>
+    <div class="row"><div class="num">6</div><div><b>Sweetwater</b> · Nolan County, TX · IREN<span class="tag build">Substation energized</span><p><span class="gw">2 GW</span> of capacity.</p><p>The 1.4 GW substation is energized, but no tenant has been named yet.</p></div></div>
+    <div class="row"><div class="num">7</div><div><b>Pecos</b> · Reeves County, TX · Microsoft<span class="tag ann">Announced</span><p><span class="gw">2 GW</span> of capacity.</p><p>About 2 GW, with an on site gas plant at launch.</p></div></div>
+    <div class="row"><div class="num">8</div><div><b>Helios</b> · Dickens County, TX · Galaxy / CoreWeave<span class="tag run">First building running</span><p><span class="gw">1.6 GW</span> of capacity.</p><p>The first building is up and running.</p></div></div>
+    <div class="row"><div class="num">9</div><div><b>Frontier</b> · Shackelford County, TX · Vantage / Oracle, OpenAI<span class="tag build">Under construction</span><p><span class="gw">1.4 GW</span> of capacity.</p><p>$25B+. The first building is targeted for the second half of 2026.</p></div></div>
+    <div class="row"><div class="num">10</div><div><b>Stargate Michigan</b> · Saline Township, MI · OpenAI<span class="tag build">Under construction</span><p><span class="gw">1.4 GW</span> of capacity.</p><p>About 1.4 GW, $16B.</p></div></div>
+    <div class="row"><div class="num">11</div><div><b>Lighthouse</b> · Port Washington, WI · Vantage / Oracle, OpenAI<span class="tag build">Under construction</span><p><span class="gw">1.3 GW</span> of capacity.</p><p>About 1.3 GW of power, possibly up to 3.5 GW later, $15B. Opening in 2028.</p></div></div>
+    <div class="row"><div class="num">12</div><div><b>Stargate Abilene</b> · Abilene, TX · Crusoe / Oracle for OpenAI<span class="tag run">Running</span><p><span class="gw">1.2 GW</span> of capacity.</p><p>Running, with 6 of 8 buildings delivered.</p></div></div>
+    <div class="row"><div class="num">13</div><div><b>Stargate Milam County</b> · Milam County, TX · SB Energy / OpenAI<span class="tag build">Under construction</span><p><span class="gw">1.2 GW</span> of capacity.</p></div></div>
+    <div class="row"><div class="num">14</div><div><b>Project Rainier</b> · New Carlisle, IN · AWS / Anthropic<span class="tag run">Running</span><p><span class="gw">1 GW</span> of capacity.</p><p>About 1 GW, $13.8B spent. About 18 of roughly 30 buildings are done.</p></div></div>
+    <div class="row"><div class="num">15</div><div><b>Meta El Paso</b> · El Paso, TX · Meta<span class="tag build">Under construction</span><p><span class="gw">1 GW</span> of capacity.</p><p>$10B. Online in 2028. The general contractors and trade contractors hiring for this campus are listed in the Data center jobs section on our home page.</p></div></div>
+    <div class="row"><div class="num">16</div><div><b>Meta Lebanon</b> · Lebanon, IN · Meta<span class="tag build">Under construction</span><p><span class="gw">1 GW</span> of capacity.</p><p>$10B+.</p></div></div>
+    <div class="row"><div class="num">17</div><div><b>Meta Prometheus</b> · New Albany, OH · Meta<span class="tag run">Running</span><p><span class="gw">1 GW</span> of capacity.</p><p>First phase complete.</p></div></div>
+    <div class="row"><div class="num">18</div><div><b>AWS Hamlet</b> · Richmond County, NC · AWS<span class="tag build">Under construction</span><p><span class="gw">1 GW</span> of capacity.</p><p>About 1 GW, $10B. Air permits are issued.</p></div></div>
+    <div class="row"><div class="num">19</div><div><b>Google Project Spade</b> · New Florence, MO · Google<span class="tag build">Under construction</span><p><span class="gw">1+ GW</span> of capacity.</p><p>1+ GW of contracted power, $15B.</p></div></div>
+    <div class="row"><div class="num">20</div><div><b>xAI Colossus 2</b> · Memphis, TN · xAI<span class="tag run">Running and expanding</span><p><span class="gw">0.95 GW</span> of capacity.</p></div></div>
+
+  </div>
+  <p class="src">Project details as reported December 2026, including Data Center Index and Newsweek reporting on the Nexus project.</p>
+  <p>Wondering where the work is growing fastest? See the <a href="top-markets.html">Top 20 markets for trades jobs</a> page.</p>
+  <p><a class="backlink" href="index.html">Back to Rueda Jobs home</a></p>
+</section>
+</main>
+<footer>
+  <div class="foot-in">
+    <div class="brand">Rueda <span>Jobs</span></div>
+    <div>ruedajobs.com</div>
+    <div class="social">
+      <a href="https://www.instagram.com/ruedajobs" target="_blank" rel="noopener" aria-label="Rueda Jobs on Instagram">
+        <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-10.4a1.4 1.4 0 1 0 0-2.9 1.4 1.4 0 0 0 0 2.9z"/></svg>
+      </a>
+      <a href="https://www.tiktok.com/@ruedatravel" target="_blank" rel="noopener" aria-label="Rueda Jobs on TikTok">
+        <svg viewBox="0 0 24 24"><path d="M16.6 3c.4 2.1 1.8 3.6 4 3.9v3c-1.6 0-3-.5-4-1.3v6.6a5.9 5.9 0 1 1-5.9-5.9c.3 0 .7 0 1 .1v3.1a2.8 2.8 0 1 0 1.9 2.7V3h3z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
