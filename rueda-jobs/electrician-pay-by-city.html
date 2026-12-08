@@ -56,6 +56,14 @@ table th:hover{color:#bc4309}
 .jump a{color:#bc4309}
 h2{scroll-margin-top:14px}
 </style>
+<style>
+.viewtoggle{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.vbtn{font:inherit;font-weight:700;padding:9px 16px;border-radius:8px;border:2px solid #bc4309;background:#fff;color:#bc4309;cursor:pointer}
+.vbtn.on{background:#bc4309;color:#fff}
+.usrow td{background:#f3ecdc}
+.ustable{margin-top:8px}
+h3{font-size:1.15rem;margin:24px 0 4px;color:#241d12}
+</style>
 </head>
 <body>
 
@@ -78,7 +86,9 @@ h2{scroll-margin-top:14px}
     Median pay ÷ living wage = how many times the wage covers basic costs
   </div>
 
-  <nav class="jump"><span>Jump to a trade:</span> <a href="#electricians">Electricians</a> · <a href="#plumbers">Plumbers</a> · <a href="#hvac">HVAC</a> · <a href="#welders">Welders</a> · <a href="#concrete">Concrete finishers</a></nav>
+  <div class="viewtoggle"><button type="button" class="vbtn on" id="btn-city">Pay by city: all trades</button><button type="button" class="vbtn" id="btn-prof">Pay by profession: top cities</button></div>
+<div id="view-city">
+<nav class="jump"><span>Jump to a trade:</span> <a href="#electricians">Electricians</a> · <a href="#plumbers">Plumbers</a> · <a href="#hvac">HVAC</a> · <a href="#welders">Welders</a> · <a href="#concrete">Concrete finishers</a></nav>
 
   <p>Median pay is the middle of the trade: half of workers earn more, half earn less. The living wage is what one adult with no kids needs to earn per hour to cover basic costs in that county, per MIT.</p>
 
@@ -244,7 +254,328 @@ h2{scroll-margin-top:14px}
     <tr><td>Milwaukee, WI</td><td class="num">$35.93</td><td class="num">$35.26</td><td class="num">$21.04</td><td class="num">1.71×</td></tr>
     <tr><td>Boston, MA</td><td class="num">$30.23</td><td class="num">$35.25</td><td class="num">$33.60</td><td class="num">0.90×</td></tr>
 </table>
+</div>
 
+  <div id="view-profession" style="display:none">
+<h2>Pay by profession: top cities</h2>
+<p>Every trade in one city, side by side. Under the five trades sits one United States row per trade, with the national BLS pay for that trade, so you can see how the city stacks up against the country. MIT does not publish a national living wage, so the United States rows have no living wage multiple.</p>
+<nav class="jump"><span>Jump to a city:</span> <a href="#city-el-paso-tx">El Paso</a> · <a href="#city-houston-tx">Houston</a> · <a href="#city-dallas-fort-worth-tx">Dallas</a> · <a href="#city-phoenix-az">Phoenix</a> · <a href="#city-columbus-oh">Columbus</a> · <a href="#city-washington-dc-area">Washington</a> · <a href="#city-baton-rouge-la">Baton Rouge</a> · <a href="#city-st-louis-mo">St. Louis</a> · <a href="#city-austin-tx">Austin</a> · <a href="#city-san-antonio-tx">San Antonio</a> · <a href="#city-nashville-tn">Nashville</a> · <a href="#city-charlotte-nc">Charlotte</a> · <a href="#city-raleigh-nc">Raleigh</a> · <a href="#city-omaha-ne">Omaha</a> · <a href="#city-reno-nv">Reno</a> · <a href="#city-chicago-il">Chicago</a> · <a href="#city-kansas-city-mo">Kansas City</a> · <a href="#city-louisville-ky">Louisville</a> · <a href="#city-philadelphia-pa">Philadelphia</a> · <a href="#city-milwaukee-wi">Milwaukee</a> · <a href="#city-boston-ma">Boston</a></nav>
+<h3 id="city-el-paso-tx">El Paso, TX</h3>
+<table><tr><th>Trade</th><th>Median pay</th><th>Average pay</th><th>Living wage</th><th>Pay ÷ living wage</th></tr>
+<tr><td>Electricians</td><td>$23.14</td><td>$25.07</td><td>$18.54</td><td>1.25×</td></tr>
+<tr><td>Plumbers and pipefitters</td><td>$25.75</td><td>$27.05</td><td>$18.54</td><td>1.39×</td></tr>
+<tr><td>HVAC technicians</td><td>$22.73</td><td>$23.70</td><td>$18.54</td><td>1.23×</td></tr>
+<tr><td>Welders</td><td>$21.63</td><td>$22.01</td><td>$18.54</td><td>1.17×</td></tr>
+<tr><td>Concrete finishers</td><td>$20.16</td><td>$20.62</td><td>$18.54</td><td>1.09×</td></tr>
+</table>
+<table class="ustable"><tr><th>United States</th><th>Median pay</th><th>Average pay</th><th>Living wage</th><th>Pay ÷ living wage</th></tr>
+<tr class="usrow"><td>Electricians</td><td>$30.38</td><td>$34.37</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Plumbers and pipefitters</td><td>$30.67</td><td>$34.70</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>HVAC technicians</td><td>$29.33</td><td>$31.14</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Welders</td><td>$25.84</td><td>$27.29</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Concrete finishers</td><td>$27.41</td><td>$28.87</td><td>—</td><td>—</td></tr>
+</table>
+<h3 id="city-houston-tx">Houston, TX</h3>
+<table><tr><th>Trade</th><th>Median pay</th><th>Average pay</th><th>Living wage</th><th>Pay ÷ living wage</th></tr>
+<tr><td>Electricians</td><td>$28.45</td><td>$29.55</td><td>$21.63</td><td>1.32×</td></tr>
+<tr><td>Plumbers and pipefitters</td><td>$29.47</td><td>$30.70</td><td>$21.63</td><td>1.36×</td></tr>
+<tr><td>HVAC technicians</td><td>$28.34</td><td>$29.03</td><td>$21.63</td><td>1.31×</td></tr>
+<tr><td>Welders</td><td>$27.86</td><td>$28.62</td><td>$21.63</td><td>1.29×</td></tr>
+<tr><td>Concrete finishers</td><td>$22.40</td><td>$23.72</td><td>$21.63</td><td>1.04×</td></tr>
+</table>
+<table class="ustable"><tr><th>United States</th><th>Median pay</th><th>Average pay</th><th>Living wage</th><th>Pay ÷ living wage</th></tr>
+<tr class="usrow"><td>Electricians</td><td>$30.38</td><td>$34.37</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Plumbers and pipefitters</td><td>$30.67</td><td>$34.70</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>HVAC technicians</td><td>$29.33</td><td>$31.14</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Welders</td><td>$25.84</td><td>$27.29</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Concrete finishers</td><td>$27.41</td><td>$28.87</td><td>—</td><td>—</td></tr>
+</table>
+<h3 id="city-dallas-fort-worth-tx">Dallas, Fort Worth, TX</h3>
+<table><tr><th>Trade</th><th>Median pay</th><th>Average pay</th><th>Living wage</th><th>Pay ÷ living wage</th></tr>
+<tr><td>Electricians</td><td>$28.37</td><td>$28.83</td><td>$23.31</td><td>1.22×</td></tr>
+<tr><td>Plumbers and pipefitters</td><td>$29.45</td><td>$29.94</td><td>$23.31</td><td>1.26×</td></tr>
+<tr><td>HVAC technicians</td><td>$28.63</td><td>$29.69</td><td>$23.31</td><td>1.23×</td></tr>
+<tr><td>Welders</td><td>$24.82</td><td>$26.87</td><td>$23.31</td><td>1.06×</td></tr>
+<tr><td>Concrete finishers</td><td>$23.45</td><td>$24.22</td><td>$23.31</td><td>1.01×</td></tr>
+</table>
+<table class="ustable"><tr><th>United States</th><th>Median pay</th><th>Average pay</th><th>Living wage</th><th>Pay ÷ living wage</th></tr>
+<tr class="usrow"><td>Electricians</td><td>$30.38</td><td>$34.37</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Plumbers and pipefitters</td><td>$30.67</td><td>$34.70</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>HVAC technicians</td><td>$29.33</td><td>$31.14</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Welders</td><td>$25.84</td><td>$27.29</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Concrete finishers</td><td>$27.41</td><td>$28.87</td><td>—</td><td>—</td></tr>
+</table>
+<h3 id="city-phoenix-az">Phoenix, AZ</h3>
+<table><tr><th>Trade</th><th>Median pay</th><th>Average pay</th><th>Living wage</th><th>Pay ÷ living wage</th></tr>
+<tr><td>Electricians</td><td>$29.43</td><td>$30.95</td><td>$25.51</td><td>1.15×</td></tr>
+<tr><td>Plumbers and pipefitters</td><td>$30.65</td><td>$33.95</td><td>$25.51</td><td>1.20×</td></tr>
+<tr><td>HVAC technicians</td><td>$29.41</td><td>$29.91</td><td>$25.51</td><td>1.15×</td></tr>
+<tr><td>Welders</td><td>$27.18</td><td>$28.83</td><td>$25.51</td><td>1.07×</td></tr>
+<tr><td>Concrete finishers</td><td>$28.49</td><td>$29.25</td><td>$25.51</td><td>1.12×</td></tr>
+</table>
+<table class="ustable"><tr><th>United States</th><th>Median pay</th><th>Average pay</th><th>Living wage</th><th>Pay ÷ living wage</th></tr>
+<tr class="usrow"><td>Electricians</td><td>$30.38</td><td>$34.37</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Plumbers and pipefitters</td><td>$30.67</td><td>$34.70</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>HVAC technicians</td><td>$29.33</td><td>$31.14</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Welders</td><td>$25.84</td><td>$27.29</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Concrete finishers</td><td>$27.41</td><td>$28.87</td><td>—</td><td>—</td></tr>
+</table>
+<h3 id="city-columbus-oh">Columbus, OH</h3>
+<table><tr><th>Trade</th><th>Median pay</th><th>Average pay</th><th>Living wage</th><th>Pay ÷ living wage</th></tr>
+<tr><td>Electricians</td><td>$31.11</td><td>$33.29</td><td>$22.31</td><td>1.39×</td></tr>
+<tr><td>Plumbers and pipefitters</td><td>$30.41</td><td>$33.24</td><td>$22.31</td><td>1.36×</td></tr>
+<tr><td>HVAC technicians</td><td>$30.98</td><td>$33.04</td><td>$22.31</td><td>1.39×</td></tr>
+<tr><td>Welders</td><td>$24.64</td><td>$26.26</td><td>$22.31</td><td>1.10×</td></tr>
+<tr><td>Concrete finishers</td><td>$31.21</td><td>$31.75</td><td>$22.31</td><td>1.40×</td></tr>
+</table>
+<table class="ustable"><tr><th>United States</th><th>Median pay</th><th>Average pay</th><th>Living wage</th><th>Pay ÷ living wage</th></tr>
+<tr class="usrow"><td>Electricians</td><td>$30.38</td><td>$34.37</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Plumbers and pipefitters</td><td>$30.67</td><td>$34.70</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>HVAC technicians</td><td>$29.33</td><td>$31.14</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Welders</td><td>$25.84</td><td>$27.29</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Concrete finishers</td><td>$27.41</td><td>$28.87</td><td>—</td><td>—</td></tr>
+</table>
+<h3 id="city-washington-dc-area">Washington, DC area</h3>
+<table><tr><th>Trade</th><th>Median pay</th><th>Average pay</th><th>Living wage</th><th>Pay ÷ living wage</th></tr>
+<tr><td>Electricians</td><td>$36.50</td><td>$38.29</td><td>$30.26</td><td>1.21×</td></tr>
+<tr><td>Plumbers and pipefitters</td><td>$34.55</td><td>$36.10</td><td>$30.26</td><td>1.14×</td></tr>
+<tr><td>HVAC technicians</td><td>$34.58</td><td>$35.45</td><td>$30.26</td><td>1.14×</td></tr>
+<tr><td>Welders</td><td>$29.17</td><td>$32.67</td><td>$30.26</td><td>0.96×</td></tr>
+<tr><td>Concrete finishers</td><td>$28.05</td><td>$28.00</td><td>$30.26</td><td>0.93×</td></tr>
+</table>
+<table class="ustable"><tr><th>United States</th><th>Median pay</th><th>Average pay</th><th>Living wage</th><th>Pay ÷ living wage</th></tr>
+<tr class="usrow"><td>Electricians</td><td>$30.38</td><td>$34.37</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Plumbers and pipefitters</td><td>$30.67</td><td>$34.70</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>HVAC technicians</td><td>$29.33</td><td>$31.14</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Welders</td><td>$25.84</td><td>$27.29</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Concrete finishers</td><td>$27.41</td><td>$28.87</td><td>—</td><td>—</td></tr>
+</table>
+<h3 id="city-baton-rouge-la">Baton Rouge, LA</h3>
+<table><tr><th>Trade</th><th>Median pay</th><th>Average pay</th><th>Living wage</th><th>Pay ÷ living wage</th></tr>
+<tr><td>Electricians</td><td>$31.41</td><td>$32.29</td><td>$21.54</td><td>1.46×</td></tr>
+<tr><td>Plumbers and pipefitters</td><td>$35.69</td><td>$33.62</td><td>$21.54</td><td>1.66×</td></tr>
+<tr><td>HVAC technicians</td><td>$30.26</td><td>$28.76</td><td>$21.54</td><td>1.40×</td></tr>
+<tr><td>Welders</td><td>$37.58</td><td>$34.82</td><td>$21.54</td><td>1.74×</td></tr>
+<tr><td>Concrete finishers</td><td>$29.45</td><td>$27.55</td><td>$21.54</td><td>1.37×</td></tr>
+</table>
+<table class="ustable"><tr><th>United States</th><th>Median pay</th><th>Average pay</th><th>Living wage</th><th>Pay ÷ living wage</th></tr>
+<tr class="usrow"><td>Electricians</td><td>$30.38</td><td>$34.37</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Plumbers and pipefitters</td><td>$30.67</td><td>$34.70</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>HVAC technicians</td><td>$29.33</td><td>$31.14</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Welders</td><td>$25.84</td><td>$27.29</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Concrete finishers</td><td>$27.41</td><td>$28.87</td><td>—</td><td>—</td></tr>
+</table>
+<h3 id="city-st-louis-mo">St. Louis, MO</h3>
+<table><tr><th>Trade</th><th>Median pay</th><th>Average pay</th><th>Living wage</th><th>Pay ÷ living wage</th></tr>
+<tr><td>Electricians</td><td>$37.10</td><td>$36.43</td><td>$20.04</td><td>1.85×</td></tr>
+<tr><td>Plumbers and pipefitters</td><td>$37.02</td><td>$38.98</td><td>$20.04</td><td>1.85×</td></tr>
+<tr><td>HVAC technicians</td><td>$30.29</td><td>$32.69</td><td>$20.04</td><td>1.51×</td></tr>
+<tr><td>Welders</td><td>$24.83</td><td>$26.36</td><td>$20.04</td><td>1.24×</td></tr>
+<tr><td>Concrete finishers</td><td>$31.09</td><td>$33.35</td><td>$20.04</td><td>1.55×</td></tr>
+</table>
+<table class="ustable"><tr><th>United States</th><th>Median pay</th><th>Average pay</th><th>Living wage</th><th>Pay ÷ living wage</th></tr>
+<tr class="usrow"><td>Electricians</td><td>$30.38</td><td>$34.37</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Plumbers and pipefitters</td><td>$30.67</td><td>$34.70</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>HVAC technicians</td><td>$29.33</td><td>$31.14</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Welders</td><td>$25.84</td><td>$27.29</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Concrete finishers</td><td>$27.41</td><td>$28.87</td><td>—</td><td>—</td></tr>
+</table>
+<h3 id="city-austin-tx">Austin, TX</h3>
+<table><tr><th>Trade</th><th>Median pay</th><th>Average pay</th><th>Living wage</th><th>Pay ÷ living wage</th></tr>
+<tr><td>Electricians</td><td>$29.03</td><td>$29.25</td><td>$23.69</td><td>1.23×</td></tr>
+<tr><td>Plumbers and pipefitters</td><td>$30.20</td><td>$30.65</td><td>$23.69</td><td>1.27×</td></tr>
+<tr><td>HVAC technicians</td><td>$29.24</td><td>$30.74</td><td>$23.69</td><td>1.23×</td></tr>
+<tr><td>Welders</td><td>$28.39</td><td>$28.19</td><td>$23.69</td><td>1.20×</td></tr>
+<tr><td>Concrete finishers</td><td>$23.76</td><td>$24.89</td><td>$23.69</td><td>1.00×</td></tr>
+</table>
+<table class="ustable"><tr><th>United States</th><th>Median pay</th><th>Average pay</th><th>Living wage</th><th>Pay ÷ living wage</th></tr>
+<tr class="usrow"><td>Electricians</td><td>$30.38</td><td>$34.37</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Plumbers and pipefitters</td><td>$30.67</td><td>$34.70</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>HVAC technicians</td><td>$29.33</td><td>$31.14</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Welders</td><td>$25.84</td><td>$27.29</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Concrete finishers</td><td>$27.41</td><td>$28.87</td><td>—</td><td>—</td></tr>
+</table>
+<h3 id="city-san-antonio-tx">San Antonio, TX</h3>
+<table><tr><th>Trade</th><th>Median pay</th><th>Average pay</th><th>Living wage</th><th>Pay ÷ living wage</th></tr>
+<tr><td>Electricians</td><td>$27.41</td><td>$27.42</td><td>$20.01</td><td>1.37×</td></tr>
+<tr><td>Plumbers and pipefitters</td><td>$27.97</td><td>$27.87</td><td>$20.01</td><td>1.40×</td></tr>
+<tr><td>HVAC technicians</td><td>$28.17</td><td>$28.44</td><td>$20.01</td><td>1.41×</td></tr>
+<tr><td>Welders</td><td>$23.18</td><td>$25.58</td><td>$20.01</td><td>1.16×</td></tr>
+<tr><td>Concrete finishers</td><td>$22.60</td><td>$23.40</td><td>$20.01</td><td>1.13×</td></tr>
+</table>
+<table class="ustable"><tr><th>United States</th><th>Median pay</th><th>Average pay</th><th>Living wage</th><th>Pay ÷ living wage</th></tr>
+<tr class="usrow"><td>Electricians</td><td>$30.38</td><td>$34.37</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Plumbers and pipefitters</td><td>$30.67</td><td>$34.70</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>HVAC technicians</td><td>$29.33</td><td>$31.14</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Welders</td><td>$25.84</td><td>$27.29</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Concrete finishers</td><td>$27.41</td><td>$28.87</td><td>—</td><td>—</td></tr>
+</table>
+<h3 id="city-nashville-tn">Nashville, TN</h3>
+<table><tr><th>Trade</th><th>Median pay</th><th>Average pay</th><th>Living wage</th><th>Pay ÷ living wage</th></tr>
+<tr><td>Electricians</td><td>$30.45</td><td>$32.07</td><td>$24.64</td><td>1.24×</td></tr>
+<tr><td>Plumbers and pipefitters</td><td>$28.90</td><td>$30.33</td><td>$24.64</td><td>1.17×</td></tr>
+<tr><td>HVAC technicians</td><td>$28.97</td><td>$29.39</td><td>$24.64</td><td>1.18×</td></tr>
+<tr><td>Welders</td><td>$23.78</td><td>$25.49</td><td>$24.64</td><td>0.97×</td></tr>
+<tr><td>Concrete finishers</td><td>$23.47</td><td>$24.48</td><td>$24.64</td><td>0.95×</td></tr>
+</table>
+<table class="ustable"><tr><th>United States</th><th>Median pay</th><th>Average pay</th><th>Living wage</th><th>Pay ÷ living wage</th></tr>
+<tr class="usrow"><td>Electricians</td><td>$30.38</td><td>$34.37</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Plumbers and pipefitters</td><td>$30.67</td><td>$34.70</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>HVAC technicians</td><td>$29.33</td><td>$31.14</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Welders</td><td>$25.84</td><td>$27.29</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Concrete finishers</td><td>$27.41</td><td>$28.87</td><td>—</td><td>—</td></tr>
+</table>
+<h3 id="city-charlotte-nc">Charlotte, NC</h3>
+<table><tr><th>Trade</th><th>Median pay</th><th>Average pay</th><th>Living wage</th><th>Pay ÷ living wage</th></tr>
+<tr><td>Electricians</td><td>$28.41</td><td>$28.41</td><td>$25.53</td><td>1.11×</td></tr>
+<tr><td>Plumbers and pipefitters</td><td>$28.22</td><td>$27.95</td><td>$25.53</td><td>1.11×</td></tr>
+<tr><td>HVAC technicians</td><td>$28.77</td><td>$28.82</td><td>$25.53</td><td>1.13×</td></tr>
+<tr><td>Welders</td><td>$26.96</td><td>$27.40</td><td>$25.53</td><td>1.06×</td></tr>
+<tr><td>Concrete finishers</td><td>$23.17</td><td>$24.12</td><td>$25.53</td><td>0.91×</td></tr>
+</table>
+<table class="ustable"><tr><th>United States</th><th>Median pay</th><th>Average pay</th><th>Living wage</th><th>Pay ÷ living wage</th></tr>
+<tr class="usrow"><td>Electricians</td><td>$30.38</td><td>$34.37</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Plumbers and pipefitters</td><td>$30.67</td><td>$34.70</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>HVAC technicians</td><td>$29.33</td><td>$31.14</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Welders</td><td>$25.84</td><td>$27.29</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Concrete finishers</td><td>$27.41</td><td>$28.87</td><td>—</td><td>—</td></tr>
+</table>
+<h3 id="city-raleigh-nc">Raleigh, NC</h3>
+<table><tr><th>Trade</th><th>Median pay</th><th>Average pay</th><th>Living wage</th><th>Pay ÷ living wage</th></tr>
+<tr><td>Electricians</td><td>$27.31</td><td>$27.44</td><td>$26.56</td><td>1.03×</td></tr>
+<tr><td>Plumbers and pipefitters</td><td>$29.10</td><td>$28.99</td><td>$26.56</td><td>1.10×</td></tr>
+<tr><td>HVAC technicians</td><td>$28.32</td><td>$28.12</td><td>$26.56</td><td>1.07×</td></tr>
+<tr><td>Welders</td><td>$27.37</td><td>$26.77</td><td>$26.56</td><td>1.03×</td></tr>
+<tr><td>Concrete finishers</td><td>$22.80</td><td>$23.83</td><td>$26.56</td><td>0.86×</td></tr>
+</table>
+<table class="ustable"><tr><th>United States</th><th>Median pay</th><th>Average pay</th><th>Living wage</th><th>Pay ÷ living wage</th></tr>
+<tr class="usrow"><td>Electricians</td><td>$30.38</td><td>$34.37</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Plumbers and pipefitters</td><td>$30.67</td><td>$34.70</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>HVAC technicians</td><td>$29.33</td><td>$31.14</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Welders</td><td>$25.84</td><td>$27.29</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Concrete finishers</td><td>$27.41</td><td>$28.87</td><td>—</td><td>—</td></tr>
+</table>
+<h3 id="city-omaha-ne">Omaha, NE</h3>
+<table><tr><th>Trade</th><th>Median pay</th><th>Average pay</th><th>Living wage</th><th>Pay ÷ living wage</th></tr>
+<tr><td>Electricians</td><td>$30.02</td><td>$32.10</td><td>$22.78</td><td>1.32×</td></tr>
+<tr><td>Plumbers and pipefitters</td><td>$30.48</td><td>$34.19</td><td>$22.78</td><td>1.34×</td></tr>
+<tr><td>HVAC technicians</td><td>$30.08</td><td>$30.45</td><td>$22.78</td><td>1.32×</td></tr>
+<tr><td>Welders</td><td>$25.53</td><td>$26.85</td><td>$22.78</td><td>1.12×</td></tr>
+<tr><td>Concrete finishers</td><td>$24.16</td><td>$26.01</td><td>$22.78</td><td>1.06×</td></tr>
+</table>
+<table class="ustable"><tr><th>United States</th><th>Median pay</th><th>Average pay</th><th>Living wage</th><th>Pay ÷ living wage</th></tr>
+<tr class="usrow"><td>Electricians</td><td>$30.38</td><td>$34.37</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Plumbers and pipefitters</td><td>$30.67</td><td>$34.70</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>HVAC technicians</td><td>$29.33</td><td>$31.14</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Welders</td><td>$25.84</td><td>$27.29</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Concrete finishers</td><td>$27.41</td><td>$28.87</td><td>—</td><td>—</td></tr>
+</table>
+<h3 id="city-reno-nv">Reno, NV</h3>
+<table><tr><th>Trade</th><th>Median pay</th><th>Average pay</th><th>Living wage</th><th>Pay ÷ living wage</th></tr>
+<tr><td>Electricians</td><td>$35.00</td><td>$35.20</td><td>$24.62</td><td>1.42×</td></tr>
+<tr><td>Plumbers and pipefitters</td><td>$37.03</td><td>$36.45</td><td>$24.62</td><td>1.50×</td></tr>
+<tr><td>HVAC technicians</td><td>$29.78</td><td>$31.41</td><td>$24.62</td><td>1.21×</td></tr>
+<tr><td>Welders</td><td>$28.27</td><td>$29.47</td><td>$24.62</td><td>1.15×</td></tr>
+<tr><td>Concrete finishers</td><td>$29.50</td><td>$30.54</td><td>$24.62</td><td>1.20×</td></tr>
+</table>
+<table class="ustable"><tr><th>United States</th><th>Median pay</th><th>Average pay</th><th>Living wage</th><th>Pay ÷ living wage</th></tr>
+<tr class="usrow"><td>Electricians</td><td>$30.38</td><td>$34.37</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Plumbers and pipefitters</td><td>$30.67</td><td>$34.70</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>HVAC technicians</td><td>$29.33</td><td>$31.14</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Welders</td><td>$25.84</td><td>$27.29</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Concrete finishers</td><td>$27.41</td><td>$28.87</td><td>—</td><td>—</td></tr>
+</table>
+<h3 id="city-chicago-il">Chicago, IL</h3>
+<table><tr><th>Trade</th><th>Median pay</th><th>Average pay</th><th>Living wage</th><th>Pay ÷ living wage</th></tr>
+<tr><td>Electricians</td><td>$49.21</td><td>$45.41</td><td>$25.44</td><td>1.93×</td></tr>
+<tr><td>Plumbers and pipefitters</td><td>$49.70</td><td>$46.36</td><td>$25.44</td><td>1.95×</td></tr>
+<tr><td>HVAC technicians</td><td>$37.48</td><td>$38.14</td><td>$25.44</td><td>1.47×</td></tr>
+<tr><td>Welders</td><td>$25.31</td><td>$27.01</td><td>$25.44</td><td>0.99×</td></tr>
+<tr><td>Concrete finishers</td><td>$38.95</td><td>$39.19</td><td>$25.44</td><td>1.53×</td></tr>
+</table>
+<table class="ustable"><tr><th>United States</th><th>Median pay</th><th>Average pay</th><th>Living wage</th><th>Pay ÷ living wage</th></tr>
+<tr class="usrow"><td>Electricians</td><td>$30.38</td><td>$34.37</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Plumbers and pipefitters</td><td>$30.67</td><td>$34.70</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>HVAC technicians</td><td>$29.33</td><td>$31.14</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Welders</td><td>$25.84</td><td>$27.29</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Concrete finishers</td><td>$27.41</td><td>$28.87</td><td>—</td><td>—</td></tr>
+</table>
+<h3 id="city-kansas-city-mo">Kansas City, MO</h3>
+<table><tr><th>Trade</th><th>Median pay</th><th>Average pay</th><th>Living wage</th><th>Pay ÷ living wage</th></tr>
+<tr><td>Electricians</td><td>$36.95</td><td>$37.34</td><td>$22.15</td><td>1.67×</td></tr>
+<tr><td>Plumbers and pipefitters</td><td>$36.61</td><td>$38.00</td><td>$22.15</td><td>1.65×</td></tr>
+<tr><td>HVAC technicians</td><td>$30.14</td><td>$31.19</td><td>$22.15</td><td>1.36×</td></tr>
+<tr><td>Welders</td><td>$27.58</td><td>$28.49</td><td>$22.15</td><td>1.25×</td></tr>
+<tr><td>Concrete finishers</td><td>$29.93</td><td>$31.33</td><td>$22.15</td><td>1.35×</td></tr>
+</table>
+<table class="ustable"><tr><th>United States</th><th>Median pay</th><th>Average pay</th><th>Living wage</th><th>Pay ÷ living wage</th></tr>
+<tr class="usrow"><td>Electricians</td><td>$30.38</td><td>$34.37</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Plumbers and pipefitters</td><td>$30.67</td><td>$34.70</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>HVAC technicians</td><td>$29.33</td><td>$31.14</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Welders</td><td>$25.84</td><td>$27.29</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Concrete finishers</td><td>$27.41</td><td>$28.87</td><td>—</td><td>—</td></tr>
+</table>
+<h3 id="city-louisville-ky">Louisville, KY</h3>
+<table><tr><th>Trade</th><th>Median pay</th><th>Average pay</th><th>Living wage</th><th>Pay ÷ living wage</th></tr>
+<tr><td>Electricians</td><td>$30.02</td><td>$31.14</td><td>$21.21</td><td>1.42×</td></tr>
+<tr><td>Plumbers and pipefitters</td><td>$35.91</td><td>$34.41</td><td>$21.21</td><td>1.69×</td></tr>
+<tr><td>HVAC technicians</td><td>$28.33</td><td>$28.86</td><td>$21.21</td><td>1.34×</td></tr>
+<tr><td>Welders</td><td>$24.46</td><td>$26.35</td><td>$21.21</td><td>1.15×</td></tr>
+<tr><td>Concrete finishers</td><td>$25.34</td><td>$26.35</td><td>$21.21</td><td>1.19×</td></tr>
+</table>
+<table class="ustable"><tr><th>United States</th><th>Median pay</th><th>Average pay</th><th>Living wage</th><th>Pay ÷ living wage</th></tr>
+<tr class="usrow"><td>Electricians</td><td>$30.38</td><td>$34.37</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Plumbers and pipefitters</td><td>$30.67</td><td>$34.70</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>HVAC technicians</td><td>$29.33</td><td>$31.14</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Welders</td><td>$25.84</td><td>$27.29</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Concrete finishers</td><td>$27.41</td><td>$28.87</td><td>—</td><td>—</td></tr>
+</table>
+<h3 id="city-philadelphia-pa">Philadelphia, PA</h3>
+<table><tr><th>Trade</th><th>Median pay</th><th>Average pay</th><th>Living wage</th><th>Pay ÷ living wage</th></tr>
+<tr><td>Electricians</td><td>$35.86</td><td>$39.29</td><td>$23.34</td><td>1.54×</td></tr>
+<tr><td>Plumbers and pipefitters</td><td>$35.99</td><td>$40.22</td><td>$23.34</td><td>1.54×</td></tr>
+<tr><td>HVAC technicians</td><td>$31.05</td><td>$33.38</td><td>$23.34</td><td>1.33×</td></tr>
+<tr><td>Welders</td><td>$28.07</td><td>$29.16</td><td>$23.34</td><td>1.20×</td></tr>
+<tr><td>Concrete finishers</td><td>$29.28</td><td>$31.66</td><td>$23.34</td><td>1.25×</td></tr>
+</table>
+<table class="ustable"><tr><th>United States</th><th>Median pay</th><th>Average pay</th><th>Living wage</th><th>Pay ÷ living wage</th></tr>
+<tr class="usrow"><td>Electricians</td><td>$30.38</td><td>$34.37</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Plumbers and pipefitters</td><td>$30.67</td><td>$34.70</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>HVAC technicians</td><td>$29.33</td><td>$31.14</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Welders</td><td>$25.84</td><td>$27.29</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Concrete finishers</td><td>$27.41</td><td>$28.87</td><td>—</td><td>—</td></tr>
+</table>
+<h3 id="city-milwaukee-wi">Milwaukee, WI</h3>
+<table><tr><th>Trade</th><th>Median pay</th><th>Average pay</th><th>Living wage</th><th>Pay ÷ living wage</th></tr>
+<tr><td>Electricians</td><td>$37.41</td><td>$36.38</td><td>$21.04</td><td>1.78×</td></tr>
+<tr><td>Plumbers and pipefitters</td><td>$40.72</td><td>$42.86</td><td>$21.04</td><td>1.94×</td></tr>
+<tr><td>HVAC technicians</td><td>$30.25</td><td>$33.76</td><td>$21.04</td><td>1.44×</td></tr>
+<tr><td>Welders</td><td>$28.55</td><td>$28.22</td><td>$21.04</td><td>1.36×</td></tr>
+<tr><td>Concrete finishers</td><td>$35.93</td><td>$35.26</td><td>$21.04</td><td>1.71×</td></tr>
+</table>
+<table class="ustable"><tr><th>United States</th><th>Median pay</th><th>Average pay</th><th>Living wage</th><th>Pay ÷ living wage</th></tr>
+<tr class="usrow"><td>Electricians</td><td>$30.38</td><td>$34.37</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Plumbers and pipefitters</td><td>$30.67</td><td>$34.70</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>HVAC technicians</td><td>$29.33</td><td>$31.14</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Welders</td><td>$25.84</td><td>$27.29</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Concrete finishers</td><td>$27.41</td><td>$28.87</td><td>—</td><td>—</td></tr>
+</table>
+<h3 id="city-boston-ma">Boston, MA</h3>
+<table><tr><th>Trade</th><th>Median pay</th><th>Average pay</th><th>Living wage</th><th>Pay ÷ living wage</th></tr>
+<tr><td>Electricians</td><td>$38.42</td><td>$40.08</td><td>$33.60</td><td>1.14×</td></tr>
+<tr><td>Plumbers and pipefitters</td><td>$46.52</td><td>$44.62</td><td>$33.60</td><td>1.38×</td></tr>
+<tr><td>HVAC technicians</td><td>$37.75</td><td>$38.41</td><td>$33.60</td><td>1.12×</td></tr>
+<tr><td>Welders</td><td>$30.66</td><td>$31.83</td><td>$33.60</td><td>0.91×</td></tr>
+<tr><td>Concrete finishers</td><td>$30.23</td><td>$35.25</td><td>$33.60</td><td>0.90×</td></tr>
+</table>
+<table class="ustable"><tr><th>United States</th><th>Median pay</th><th>Average pay</th><th>Living wage</th><th>Pay ÷ living wage</th></tr>
+<tr class="usrow"><td>Electricians</td><td>$30.38</td><td>$34.37</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Plumbers and pipefitters</td><td>$30.67</td><td>$34.70</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>HVAC technicians</td><td>$29.33</td><td>$31.14</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Welders</td><td>$25.84</td><td>$27.29</td><td>—</td><td>—</td></tr>
+<tr class="usrow"><td>Concrete finishers</td><td>$27.41</td><td>$28.87</td><td>—</td><td>—</td></tr>
+</table>
+</div>
   <h2>What it means</h2>
   <p>Denver pays electricians $7.22 an hour more than El Paso at the median. Denver also costs $8.09 an hour more to live in. Run the formula and the El Paso electrician covers basic costs a little better than the Denver one, 1.25 times the living wage against 1.14 times.</p>
   <p>California shows the same trap at a bigger scale. San Francisco electricians make $44.63, and the formula puts them at 1.38 times the living wage, ahead of El Paso. Chicago electricians make even more, $49.21, and Chicago costs far less to live in, so the formula puts them at 1.93 times, the strongest ratio on this page. But San Diego electricians, at $36.62 an hour, land at 1.11 times, behind El Paso. And the median welder in Los Angeles earns $27.00 an hour against a $28.92 living wage, which is 0.93 times: under the line for one adult with no kids.</p>
@@ -255,7 +586,7 @@ h2{scroll-margin-top:14px}
     <a class="btn" href="index.html#worker-form">Send the worker form</a>
   </div>
 
-  <p class="sources">Sources: U.S. Bureau of Labor Statistics, Occupational Employment and Wage Statistics (OEWS), May 2025, metropolitan area figures for Electricians (SOC 47-2111), Plumbers, Pipefitters, and Steamfitters (SOC 47-2152), Heating, Air Conditioning, and Refrigeration Mechanics and Installers (SOC 49-9021), Welders, Cutters, Solderers, and Brazers (SOC 51-4121), and Cement Masons and Concrete Finishers (SOC 47-2051), as published by the U.S. Department of Labor through O*NET and CareerOneStop and republications of the BLS OEWS May 2025 metro file. Living wage: MIT Living Wage Calculator, one adult and no children, for El Paso County TX, Doña Ana County NM, Dallas County TX, Harris County TX, Bexar County TX, Travis County TX, Maricopa County AZ, Denver County CO, San Diego County CA, Los Angeles County CA, San Francisco County CA, and Santa Clara County CA, figures read December 8, 2026. Metro areas: El Paso TX; Las Cruces NM; Dallas, Fort Worth, Arlington TX; Houston, Pasadena, The Woodlands TX; San Antonio, New Braunfels TX; Austin, Round Rock, San Marcos TX; Phoenix, Mesa, Chandler AZ; Denver, Aurora, Centennial CO; San Diego, Chula Vista, Carlsbad CA; Los Angeles, Long Beach, Anaheim CA; San Francisco, Oakland, Fremont CA; San Jose, Sunnyvale, Santa Clara CA.</p>
+  <p class="sources">Sources: U.S. Bureau of Labor Statistics, Occupational Employment and Wage Statistics (OEWS), May 2025, for Electricians (SOC 47-2111), Plumbers, Pipefitters, and Steamfitters (SOC 47-2152), Heating, Air Conditioning, and Refrigeration Mechanics and Installers (SOC 49-9021), Welders, Cutters, Solderers, and Brazers (SOC 51-4121), and Cement Masons and Concrete Finishers (SOC 47-2051): metropolitan area figures as published through the BLS Public Data API, O*NET, and CareerOneStop, and national figures for the United States rows. Living wage: MIT Living Wage Calculator, one adult and no children, read December 8, 2026, for the county each metro is priced from: El Paso County TX, Doña Ana County NM, Dallas County TX, Harris County TX, Bexar County TX, Travis County TX, Maricopa County AZ, Denver County CO, San Diego County CA, Los Angeles County CA, San Francisco County CA, Santa Clara County CA, Franklin County OH, Arlington County VA, East Baton Rouge Parish LA, St. Louis city MO, Davidson County TN, Mecklenburg County NC, Wake County NC, Douglas County NE, Washoe County NV, Cook County IL, Jackson County MO, Jefferson County KY, Philadelphia County PA, Milwaukee County WI, and Suffolk County MA. MIT does not publish a national living wage, so the United States rows carry no living wage or multiple.</p>
 <div class="cta-bar"><button class="btn" data-open="worker">Complete the worker form</button><button class="btn alt" data-open="employer">Complete the employer form</button><button class="btn" data-open-resume="worker">Upload your resume</button></div>
 </main>
 
@@ -567,6 +898,20 @@ document.querySelectorAll("table").forEach(function(table){
     });
   });
 });
+</script>
+<script>
+(function(){
+  var bc = document.getElementById("btn-city"), bp = document.getElementById("btn-prof");
+  var vc = document.getElementById("view-city"), vp = document.getElementById("view-profession");
+  function show(prof){
+    vc.style.display = prof ? "none" : "";
+    vp.style.display = prof ? "" : "none";
+    bc.classList.toggle("on", !prof);
+    bp.classList.toggle("on", prof);
+  }
+  bc.addEventListener("click", function(){ show(false); });
+  bp.addEventListener("click", function(){ show(true); });
+})();
 </script>
 </body>
 </html>
