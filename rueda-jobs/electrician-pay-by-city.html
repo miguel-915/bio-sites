@@ -69,7 +69,8 @@
 
   <p>Median pay is the middle of the trade: half of workers earn more, half earn less. The living wage is what one adult with no kids needs to earn per hour to cover basic costs in that county, per MIT.</p>
 
-  <h2>Electricians</h2>
+  <div class="cta-bar"><button class="btn" data-open="worker">Complete the worker form</button><button class="btn alt" data-open="employer">Complete the employer form</button><button class="btn" data-open-resume="worker">Upload your resume</button></div>
+<h2>Electricians</h2>
   <div class="sortrow"><span>Sort cities by median pay:</span><button class="sortbtn" data-dir="desc">Highest first</button><button class="sortbtn" data-dir="asc">Lowest first</button></div>
 <table>
     <tr><th>City</th><th class="num">Median pay</th><th class="num">Average pay</th><th class="num">Living wage, 1 adult</th><th class="num">Pay ÷ living wage</th></tr>
@@ -241,6 +242,7 @@
   </div>
 
   <p class="sources">Sources: U.S. Bureau of Labor Statistics, Occupational Employment and Wage Statistics (OEWS), May 2025, metropolitan area figures for Electricians (SOC 47-2111), Plumbers, Pipefitters, and Steamfitters (SOC 47-2152), Heating, Air Conditioning, and Refrigeration Mechanics and Installers (SOC 49-9021), Welders, Cutters, Solderers, and Brazers (SOC 51-4121), and Cement Masons and Concrete Finishers (SOC 47-2051), as published by the U.S. Department of Labor through O*NET and CareerOneStop and republications of the BLS OEWS May 2025 metro file. Living wage: MIT Living Wage Calculator, one adult and no children, for El Paso County TX, Doña Ana County NM, Dallas County TX, Harris County TX, Bexar County TX, Travis County TX, Maricopa County AZ, Denver County CO, San Diego County CA, Los Angeles County CA, San Francisco County CA, and Santa Clara County CA, figures read December 8, 2026. Metro areas: El Paso TX; Las Cruces NM; Dallas, Fort Worth, Arlington TX; Houston, Pasadena, The Woodlands TX; San Antonio, New Braunfels TX; Austin, Round Rock, San Marcos TX; Phoenix, Mesa, Chandler AZ; Denver, Aurora, Centennial CO; San Diego, Chula Vista, Carlsbad CA; Los Angeles, Long Beach, Anaheim CA; San Francisco, Oakland, Fremont CA; San Jose, Sunnyvale, Santa Clara CA.</p>
+<div class="cta-bar"><button class="btn" data-open="worker">Complete the worker form</button><button class="btn alt" data-open="employer">Complete the employer form</button><button class="btn" data-open-resume="worker">Upload your resume</button></div>
 </main>
 
 <footer>
@@ -269,5 +271,275 @@ document.querySelectorAll(".sortrow").forEach(function(bar){
   });
 });
 </script>
+<style>
+button.btn{font-family:inherit;cursor:pointer}
+.wiz-overlay{position:fixed;inset:0;background:rgba(20,16,12,.72);display:none;align-items:flex-start;justify-content:center;padding:22px 12px;z-index:60;overflow-y:auto}
+.wiz-overlay.open{display:flex}
+.wiz-card{background:#fffdf9;border:2px solid #221c15;border-radius:10px;max-width:560px;width:100%;padding:22px 22px 18px;box-shadow:0 18px 50px rgba(0,0,0,.4)}
+.wiz-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.wiz-kicker{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#bc4309}
+.wiz-close{background:none;border:0;font-size:1.5rem;line-height:1;cursor:pointer;color:#221c15;padding:2px 6px}
+.wiz-bar{height:8px;background:#e8e0d2;border-radius:99px;overflow:hidden;margin-bottom:18px}
+.wiz-bar i{display:block;height:100%;background:#bc4309;width:0;transition:width .25s}
+.wiz-q{font-size:1.28rem;font-weight:800;line-height:1.25;margin:0 0 14px}
+.wiz-input{width:100%;padding:13px 12px;border:2px solid #cbbfa9;border-radius:8px;font-size:1.05rem;font-family:inherit;background:#fff}
+.wiz-input:focus{outline:2px solid #bc4309;border-color:#bc4309}
+textarea.wiz-input{min-height:96px}
+.wiz-opts{display:grid;gap:9px}
+.wiz-opt{display:flex;align-items:center;gap:10px;text-align:left;width:100%;padding:13px 14px;border:2px solid #cbbfa9;border-radius:8px;background:#fff;font-size:1.02rem;font-family:inherit;cursor:pointer}
+.wiz-opt:hover{border-color:#bc4309}
+.wiz-opt.sel{border-color:#bc4309;background:#fdf0e4;font-weight:700}
+.wiz-opt .dot{flex:0 0 auto;width:18px;height:18px;border:2px solid #a4937a;border-radius:50%}
+.wiz-opt.sel .dot{background:#bc4309;border-color:#bc4309}
+.wiz-opt .box{flex:0 0 auto;width:18px;height:18px;border:2px solid #a4937a;border-radius:4px}
+.wiz-opt.sel .box{background:#bc4309;border-color:#bc4309}
+.wiz-foot{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:10px}
+.wiz-back{background:none;border:0;font-family:inherit;font-size:1rem;font-weight:700;color:#6d5c43;cursor:pointer;padding:10px 4px}
+.wiz-next{background:#bc4309;color:#fff;border:0;border-radius:8px;font-family:inherit;font-size:1.05rem;font-weight:800;padding:13px 26px;cursor:pointer}
+.wiz-next:disabled{opacity:.45;cursor:default}
+.wiz-err{color:#b3261e;font-weight:700;font-size:.95rem;margin-top:10px;display:none}
+.wiz-thanks{text-align:center;padding:16px 0 6px}
+.wiz-thanks b{font-size:1.3rem;display:block;margin-bottom:8px}
+.sortrow{display:flex;gap:8px;align-items:center;margin:0 0 12px;flex-wrap:wrap}
+.sortrow span{font-weight:700;font-size:.92rem;color:#4a3f30}
+.sortbtn{background:#fff;border:2px solid #221c15;border-radius:99px;font-family:inherit;font-weight:700;font-size:.9rem;padding:7px 14px;cursor:pointer}
+.sortbtn.on{background:#221c15;color:#fdf8ee}
+.paylist{display:grid;gap:10px}
+.payrow{display:flex;gap:14px;align-items:center;background:#fffdf9;border:2px solid #e0d5bf;border-radius:10px;padding:10px 14px}
+.payrow img{width:92px;height:64px;object-fit:cover;border-radius:6px;flex:0 0 auto}
+.payrow .pt{flex:1 1 auto;min-width:130px}
+.payrow .pt b{font-size:1.06rem;display:block}
+.payrow .pt span{color:#6d5c43;font-size:.9rem}
+.payrow .pv{text-align:right;flex:0 0 auto}
+.payrow .pv b{font-size:1.22rem;color:#bc4309;display:block}
+.payrow .pv span{font-size:.85rem;color:#6d5c43}
+@media (max-width:560px){.payrow{flex-wrap:wrap}.payrow .pv{text-align:left}}
+.cta-bar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+</style>
+
+<div class="wiz-overlay" id="wizOverlay" role="dialog" aria-modal="true">
+  <div class="wiz-card">
+    <div class="wiz-top">
+      <span class="wiz-kicker" id="wizKicker">Rueda Jobs</span>
+      <button class="wiz-close" id="wizClose" aria-label="Close">&times;</button>
+    </div>
+    <div class="wiz-bar"><i id="wizBarFill"></i></div>
+    <div id="wizBody"></div>
+  </div>
+</div>
+
+<script>
+var WIZ_FORMS = {
+  worker: {
+    title: "I need work",
+    endpoint: "https://docs.google.com/forms/d/e/1FAIpQLSdtA2XRzDMfd3htHJC9gVhkggTy45Cn0cJuNKUx72S0OfaQHA/formResponse",
+    thanks: "<b>Got it.</b>Your form is in. We will contact you when a company matches your trade, experience, and pay needs.",
+    steps: [
+      {key:"name", entry:"entry.731497313", label:"What is your full name?", type:"text", required:true},
+      {key:"phone", entry:"entry.1233014659", label:"What is your cell phone number?", type:"tel", required:true},
+      {key:"email", entry:"entry.863315848", label:"What is your email?", type:"email", hint:"Optional"},
+      {key:"city", entry:"entry.1345369986", label:"What city and state do you live in?", type:"text", required:true},
+      {key:"zip", entry:"entry.1994667529", label:"What is your ZIP code?", type:"text", hint:"Optional"},
+      {key:"age18", entry:"entry.1590120880", label:"Are you 18 or older?", type:"radio", required:true, options:["Yes","No"]},
+      {key:"authorized", entry:"entry.51504540", label:"Are you authorized to work in the United States?", type:"radio", required:true, options:["Yes","No"]},
+      {key:"languages", entry:"entry.412277813", label:"What languages do you speak?", type:"check", options:["English","Spanish","Both fluently","Another language"]},
+      {key:"trades", entry:"entry.1243625846", label:"Which trades are you interested in?", type:"check", options:["Concrete","Roofing","Painting","HVAC","Plumbing","Electrical","Landscaping","Welding","Flooring","Fencing","Garage doors","Pest control","General labor","Not sure yet"]},
+      {key:"experience", entry:"entry.835563640", label:"How much experience do you have?", type:"radio", required:true, options:["None, I am starting out","Less than 1 year","1 to 2 years","3 to 5 years","More than 5 years"]},
+      {key:"currentjob", entry:"entry.659511433", label:"What is your current or most recent job?", type:"text", hint:"Optional"},
+      {key:"pay", entry:"entry.1923963549", label:"What pay are you looking for, per hour?", type:"radio", options:["Under $14","$14 to $16","$17 to $19","$20 to $24","$25 to $29","$30 to $39","$40 plus","I am flexible"]},
+      {key:"license", entry:"entry.867726464", label:"Do you have a valid driver's license?", type:"radio", options:["Yes","No"]},
+      {key:"transport", entry:"entry.1061694754", label:"Do you have your own transportation to get to job sites?", type:"radio", options:["Yes","No"]},
+      {key:"certs", entry:"entry.1352462167", label:"Licenses and certifications", type:"check", options:["Journeyman electrician","Journeyman plumber","CDL","CDL with hazmat","EPA 608","OSHA 10","OSHA 30","Welding certification","None of these"]},
+      {key:"tools", entry:"entry.526124869", label:"Do you own your own hand tools?", type:"radio", options:["Yes","Some","No"]},
+      {key:"start", entry:"entry.1822244425", label:"When can you start?", type:"radio", options:["Immediately","Within 2 weeks","I am employed and need to give notice","Just looking for now"]},
+      {key:"weekends", entry:"entry.2130645644", label:"Can you work weekends or out of town when a job needs it?", type:"radio", options:["Yes to both","Weekends only","Neither"]},
+      {key:"source", entry:"entry.996858292", label:"How did you find us?", type:"radio", options:[{v:"A Rueda Works video",t:"A video"},{v:"TikTok",t:"TikTok"},{v:"Instagram",t:"Instagram"},{v:"YouTube",t:"YouTube"},{v:"A friend",t:"A friend"},{v:"A company sent me",t:"A company sent me"},{v:"Other",t:"Other"}]},
+      {key:"move", entry:"entry.995514284", label:"Are you willing to move for a job?", type:"radio", required:true, options:["Yes","No"]},
+      {key:"sidejobs", entry:"entry.595269722", label:"I am open to weekend and side jobs in El Paso (concrete finishing)", type:"check", options:["Yes"], cond:"sidejobs"},
+      {key:"resume", entry:"entry.263179745", label:"Link to your resume (Google Drive, Dropbox, or similar)", type:"text", hint:"Optional"}
+    ]
+  },
+  employer: {
+    title: "I need workers",
+    endpoint: "https://docs.google.com/forms/d/e/1FAIpQLSdxf7TAnQ02fEYTfQcha8rn4NjoU0t0SONhnD_Am5Ysu08H7w/formResponse",
+    thanks: "<b>Got it.</b>Your request is in. We will contact you to talk through the opening before we send any workers.",
+    steps: [
+      {key:"company", entry:"entry.980711953", label:"Company name", type:"text", required:true},
+      {key:"contact", entry:"entry.1244488394", label:"Your name", type:"text", required:true},
+      {key:"phone", entry:"entry.596539069", label:"Phone", type:"tel", required:true},
+      {key:"email", entry:"entry.474861595", label:"Email", type:"email", required:true},
+      {key:"where", entry:"entry.2109213388", label:"Where is the work? (city and state)", type:"text", required:true},
+      {key:"trades", entry:"entry.861746446", label:"What trades do you need?", type:"check", options:["Low voltage and security systems","Electrical","Plumbing","HVAC","Concrete and flatwork","Roofing","Welding","Carpentry","Painting","Equipment operator","General labor / apprentice"]},
+      {key:"count", entry:"entry.1835090503", label:"How many workers do you need?", type:"text", required:true},
+      {key:"level", entry:"entry.1101945252", label:"Experience level needed", type:"radio", required:true, options:["Apprentice / entry level","Experienced","Licensed / journeyman","A mix"]},
+      {key:"payrange", entry:"entry.2067943815", label:"Pay range you offer (per hour)", type:"text", hint:"Optional"},
+      {key:"when", entry:"entry.762236748", label:"When do you need them?", type:"radio", required:true, options:["Right away","In the next few weeks","Next month or later","Just building a list for now"]},
+      {key:"incentives", entry:"entry.433003460", label:"Incentives you offer", type:"check", options:["Sign on bonus","Per diem","Company truck","Tools provided","Overtime available"]},
+      {key:"moving", entry:"entry.605901173", label:"Can you help pay a worker's moving costs?", type:"radio", required:true, options:["Yes","No","Maybe, depends on the worker"]},
+      {key:"notes", entry:"entry.985309782", label:"Anything else we should know?", type:"textarea", hint:"Optional"}
+    ]
+  }
+};
+
+var wiz = {form:null, idx:0, answers:{}};
+
+function wizSteps(){
+  var all = WIZ_FORMS[wiz.form].steps;
+  return all.filter(function(s){
+    if (s.cond === "sidejobs"){
+      var trades = wiz.answers.trades || [];
+      var city = wiz.answers.city || "";
+      return trades.indexOf("Concrete") >= 0 && /el\s?paso/i.test(city);
+    }
+    return true;
+  });
+}
+
+function wizOpen(form){
+  wiz.form = form; wiz.idx = 0; wiz.answers = {};
+  document.getElementById("wizKicker").textContent = "Rueda Jobs · " + WIZ_FORMS[form].title;
+  document.getElementById("wizOverlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+  wizRender();
+}
+function wizCloseFn(){
+  document.getElementById("wizOverlay").classList.remove("open");
+  document.body.style.overflow = "";
+}
+function wizOptVal(o){ return typeof o === "string" ? o : o.v; }
+function wizOptText(o){ return typeof o === "string" ? o : o.t; }
+
+function wizRender(){
+  var body = document.getElementById("wizBody");
+  var steps = wizSteps();
+  var total = steps.length + 1;
+  document.getElementById("wizBarFill").style.width = Math.round((wiz.idx + 1) / total * 100) + "%";
+  if (wiz.idx >= steps.length){
+    body.innerHTML = '<p class="wiz-q">Ready to send?</p>' +
+      '<p style="margin:0 0 6px">Your answers go straight to Rueda Jobs. We only contact you about work that fits.</p>' +
+      '<div class="wiz-foot"><button class="wiz-back" id="wizBack">Back</button>' +
+      '<button class="wiz-next" id="wizSend">Send</button></div>';
+    document.getElementById("wizBack").onclick = function(){ wiz.idx--; wizRender(); };
+    document.getElementById("wizSend").onclick = wizSend;
+    return;
+  }
+  var s = steps[wiz.idx];
+  var html = '<p class="wiz-q">' + s.label + '</p>';
+  if (s.type === "radio" || s.type === "check"){
+    html += '<div class="wiz-opts">';
+    s.options.forEach(function(o, i){
+      var v = wizOptVal(o), t = wizOptText(o);
+      var sel = false;
+      if (s.type === "radio") sel = wiz.answers[s.key] === v;
+      else sel = (wiz.answers[s.key] || []).indexOf(v) >= 0;
+      html += '<button class="wiz-opt' + (sel ? " sel" : "") + '" data-i="' + i + '"><span class="' + (s.type === "radio" ? "dot" : "box") + '"></span>' + t + '</button>';
+    });
+    html += '</div>';
+  } else if (s.type === "textarea"){
+    html += '<textarea class="wiz-input" id="wizInput" placeholder="' + (s.hint || "") + '">' + (wiz.answers[s.key] || "") + '</textarea>';
+  } else {
+    html += '<input class="wiz-input" id="wizInput" type="' + s.type + '" value="' + (wiz.answers[s.key] || "").replace(/"/g, "&quot;") + '" placeholder="' + (s.hint || "") + '">';
+  }
+  html += '<div class="wiz-err" id="wizErr">Please answer this one to continue.</div>';
+  html += '<div class="wiz-foot">';
+  html += wiz.idx > 0 ? '<button class="wiz-back" id="wizBack">Back</button>' : '<span></span>';
+  if (s.type === "check" || s.type === "text" || s.type === "tel" || s.type === "email" || s.type === "textarea"){
+    html += '<button class="wiz-next" id="wizNext">' + (wiz.idx === steps.length - 1 ? "Review" : "Continue") + '</button>';
+  } else { html += '<span></span>'; }
+  html += '</div>';
+  body.innerHTML = html;
+
+  var back = document.getElementById("wizBack");
+  if (back) back.onclick = function(){ wiz.idx--; wizRender(); };
+
+  if (s.type === "radio"){
+    body.querySelectorAll(".wiz-opt").forEach(function(btn){
+      btn.onclick = function(){
+        wiz.answers[s.key] = wizOptVal(s.options[+btn.dataset.i]);
+        wiz.idx++; wizRender();
+      };
+    });
+  } else if (s.type === "check"){
+    body.querySelectorAll(".wiz-opt").forEach(function(btn){
+      btn.onclick = function(){
+        var v = wizOptVal(s.options[+btn.dataset.i]);
+        var arr = wiz.answers[s.key] || [];
+        var at = arr.indexOf(v);
+        if (at >= 0) arr.splice(at, 1); else arr.push(v);
+        wiz.answers[s.key] = arr;
+        btn.classList.toggle("sel");
+      };
+    });
+    document.getElementById("wizNext").onclick = function(){ wiz.idx++; wizRender(); };
+  } else {
+    var input = document.getElementById("wizInput");
+    input.focus();
+    var advance = function(){
+      var v = input.value.trim();
+      if (s.required && !v){ document.getElementById("wizErr").style.display = "block"; return; }
+      wiz.answers[s.key] = v;
+      wiz.idx++; wizRender();
+    };
+    document.getElementById("wizNext").onclick = advance;
+    input.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); advance(); } });
+  }
+}
+
+function wizSend(){
+  var cfg = WIZ_FORMS[wiz.form];
+  var btn = document.getElementById("wizSend");
+  btn.disabled = true; btn.textContent = "Sending...";
+  var params = new URLSearchParams();
+  cfg.steps.forEach(function(s){
+    var v = wiz.answers[s.key];
+    if (v === undefined || v === "") return;
+    if (Array.isArray(v)) v.forEach(function(x){ params.append(s.entry, x); });
+    else params.append(s.entry, v);
+  });
+  fetch(cfg.endpoint, {method:"POST", mode:"no-cors", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body: params.toString()})
+    .then(wizThanks).catch(wizThanks);
+}
+function wizThanks(){
+  document.getElementById("wizBarFill").style.width = "100%";
+  document.getElementById("wizBody").innerHTML = '<div class="wiz-thanks"><p style="margin:0">' + WIZ_FORMS[wiz.form].thanks + '</p>' +
+    '<div class="wiz-foot" style="justify-content:center"><button class="wiz-next" id="wizDone">Done</button></div></div>';
+  document.getElementById("wizDone").onclick = wizCloseFn;
+}
+
+document.getElementById("wizClose").onclick = wizCloseFn;
+document.getElementById("wizOverlay").addEventListener("click", function(e){ if (e.target === this) wizCloseFn(); });
+document.addEventListener("keydown", function(e){ if (e.key === "Escape") wizCloseFn(); });
+document.querySelectorAll("[data-open]").forEach(function(el){
+  el.addEventListener("click", function(e){ e.preventDefault(); wizOpen(el.dataset.open); });
+});
+
+document.querySelectorAll("[data-open-resume]").forEach(function(el){
+  el.addEventListener("click", function(e){
+    e.preventDefault();
+    wizOpen("worker");
+    var steps = wizSteps();
+    var at = steps.findIndex(function(s){ return s.key === "resume"; });
+    if (at >= 0){ wiz.idx = at; wizRender(); }
+  });
+});
+
+function sortPayList(highFirst){
+  var list = document.getElementById("paylist");
+  if (!list) return;
+  var rows = Array.prototype.slice.call(list.children);
+  rows.sort(function(a, b){
+    var d = parseFloat(a.dataset.median) - parseFloat(b.dataset.median);
+    return highFirst ? -d : d;
+  });
+  rows.forEach(function(r){ list.appendChild(r); });
+  document.getElementById("payHigh").classList.toggle("on", highFirst);
+  document.getElementById("payLow").classList.toggle("on", !highFirst);
+}
+var ph = document.getElementById("payHigh"), pl = document.getElementById("payLow");
+if (ph) ph.onclick = function(){ sortPayList(true); };
+if (pl) pl.onclick = function(){ sortPayList(false); };
+</script>
+
+
 </body>
 </html>
