@@ -99,6 +99,16 @@
 .src{color:#6d5c43;font-size:.9rem;margin-top:14px}
 .backlink{font-weight:700}
 </style>
+<style>
+.navwrap{position:relative;margin-left:14px}
+.menubtn{font:inherit;font-weight:800;padding:9px 16px;border-radius:8px;border:2px solid #f58a4c;background:transparent;color:#f5e9d5;cursor:pointer}
+.menubtn:hover{background:#bc4309;color:#fff}
+.menu{position:absolute;right:0;top:calc(100% + 10px);background:#fffdf9;border:2px solid #e0d5bf;border-radius:10px;padding:8px;min-width:240px;z-index:80;box-shadow:0 14px 34px rgba(0,0,0,.28);display:flex;flex-direction:column}
+.menu[hidden]{display:none}
+.menu a,.menu button{font:inherit;font-weight:700;color:#241d12;text-align:left;padding:10px 12px;border-radius:6px;background:none;border:none;cursor:pointer;text-decoration:none}
+.menu a:hover,.menu button:hover{background:#f7efdd;color:#bc4309}
+.menu a.here{color:#bc4309}
+</style>
 </head>
 <body>
 <header>
@@ -111,6 +121,18 @@
       <a href="https://www.tiktok.com/@ruedatravel" target="_blank" rel="noopener" aria-label="Rueda Jobs on TikTok">
         <svg viewBox="0 0 24 24"><path d="M16.6 3c.4 2.1 1.8 3.6 4 3.9v3c-1.6 0-3-.5-4-1.3v6.6a5.9 5.9 0 1 1-5.9-5.9c.3 0 .7 0 1 .1v3.1a2.8 2.8 0 1 0 1.9 2.7V3h3z"/></svg>
       </a>
+    </div>
+    <div class="navwrap">
+      <button type="button" class="menubtn" id="menubtn" aria-haspopup="true" aria-expanded="false">Menu <span aria-hidden="true">&#9662;</span></button>
+      <nav class="menu" id="menu" hidden>
+        <a href="index.html">Home</a>
+        <a href="electrician-pay-by-city.html">Pay by City</a>
+        <a href="top-markets.html" class="here">Top 20 Markets</a>
+        <a href="data-center-projects.html">Top 20 Data Center Projects</a>
+        <button type="button" data-open="worker">Worker form</button>
+        <button type="button" data-open="employer">Employer form</button>
+        <button type="button" data-open-resume="worker">Upload your resume</button>
+      </nav>
     </div>
   </div>
   <div class="stripe"></div>
@@ -433,5 +455,16 @@ if (pl) pl.onclick = function(){ sortPayList(false); };
 </script>
 
 
+<script>
+(function(){
+  var b = document.getElementById("menubtn"), m = document.getElementById("menu");
+  if (!b || !m) return;
+  function close(){ m.hidden = true; b.setAttribute("aria-expanded", "false"); }
+  b.addEventListener("click", function(e){ e.stopPropagation(); var open = m.hidden; m.hidden = !open; b.setAttribute("aria-expanded", String(open)); });
+  document.addEventListener("click", function(e){ if (!m.hidden && !m.contains(e.target)) close(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") close(); });
+  m.addEventListener("click", function(e){ if (e.target.closest("[data-open],[data-open-resume]")) close(); });
+})();
+</script>
 </body>
 </html>

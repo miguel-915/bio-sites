@@ -64,6 +64,16 @@ h2{scroll-margin-top:14px}
 .ustable{margin-top:8px}
 h3{font-size:1.15rem;margin:24px 0 4px;color:#241d12}
 </style>
+<style>
+.navwrap{position:relative;margin-left:14px}
+.menubtn{font:inherit;font-weight:800;padding:9px 16px;border-radius:8px;border:2px solid #f58a4c;background:transparent;color:#f5e9d5;cursor:pointer}
+.menubtn:hover{background:#bc4309;color:#fff}
+.menu{position:absolute;right:0;top:calc(100% + 10px);background:#fffdf9;border:2px solid #e0d5bf;border-radius:10px;padding:8px;min-width:240px;z-index:80;box-shadow:0 14px 34px rgba(0,0,0,.28);display:flex;flex-direction:column}
+.menu[hidden]{display:none}
+.menu a,.menu button{font:inherit;font-weight:700;color:#241d12;text-align:left;padding:10px 12px;border-radius:6px;background:none;border:none;cursor:pointer;text-decoration:none}
+.menu a:hover,.menu button:hover{background:#f7efdd;color:#bc4309}
+.menu a.here{color:#bc4309}
+</style>
 </head>
 <body>
 
@@ -71,6 +81,18 @@ h3{font-size:1.15rem;margin:24px 0 4px;color:#241d12}
   <div class="head-in">
     <a class="brand" href="index.html">Rueda <span>Jobs</span><small>Skilled trades</small></a>
     <a href="index.html" style="color:#f58a4c;text-decoration:none;font-weight:700">Back to Rueda Jobs</a>
+    <div class="navwrap">
+      <button type="button" class="menubtn" id="menubtn" aria-haspopup="true" aria-expanded="false">Menu <span aria-hidden="true">&#9662;</span></button>
+      <nav class="menu" id="menu" hidden>
+        <a href="index.html">Home</a>
+        <a href="electrician-pay-by-city.html" class="here">Pay by City</a>
+        <a href="top-markets.html">Top 20 Markets</a>
+        <a href="data-center-projects.html">Top 20 Data Center Projects</a>
+        <button type="button" data-open="worker">Worker form</button>
+        <button type="button" data-open="employer">Employer form</button>
+        <button type="button" data-open-resume="worker">Upload your resume</button>
+      </nav>
+    </div>
   </div>
   <div class="stripe"></div>
 </header>
@@ -911,6 +933,17 @@ document.querySelectorAll("table").forEach(function(table){
   }
   bc.addEventListener("click", function(){ show(false); });
   bp.addEventListener("click", function(){ show(true); });
+})();
+</script>
+<script>
+(function(){
+  var b = document.getElementById("menubtn"), m = document.getElementById("menu");
+  if (!b || !m) return;
+  function close(){ m.hidden = true; b.setAttribute("aria-expanded", "false"); }
+  b.addEventListener("click", function(e){ e.stopPropagation(); var open = m.hidden; m.hidden = !open; b.setAttribute("aria-expanded", String(open)); });
+  document.addEventListener("click", function(e){ if (!m.hidden && !m.contains(e.target)) close(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") close(); });
+  m.addEventListener("click", function(e){ if (e.target.closest("[data-open],[data-open-resume]")) close(); });
 })();
 </script>
 </body>
