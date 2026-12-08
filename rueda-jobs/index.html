@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rueda Jobs | Skilled trades work and workers</title>
+<meta name="description" content="Rueda Jobs matches skilled trades workers with companies that are hiring. Workers pay nothing. Companies pay one flat fee per hire.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23bc4309'/><text x='50' y='68' font-size='58' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>R</text></svg>">
+<style>
+  :root{
+    --charcoal:#1d1a17;
+    --charcoal2:#2a2521;
+    --accent:#bc4309;
+    --accent-dark:#9a3607;
+    --paper:#faf7f3;
+    --card:#ffffff;
+    --line:#ddd3c8;
+    --muted:#5c554d;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Arial,Helvetica,sans-serif;background:var(--paper);color:var(--charcoal);line-height:1.5}
+  a{color:var(--accent)}
+  .stripe{height:8px;background:repeating-linear-gradient(45deg,var(--accent) 0 18px,var(--charcoal) 18px 36px)}
+  header{background:var(--charcoal);color:#fff}
+  .head-in{max-width:1060px;margin:0 auto;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{font-size:30px;font-weight:900;letter-spacing:.5px;text-transform:uppercase}
+  .brand span{color:#f58a4c}
+  .brand small{display:block;font-size:12px;font-weight:700;letter-spacing:2.5px;color:#cfc6ba;text-transform:uppercase}
+  .social{display:flex;gap:10px}
+  .social a{display:flex;align-items:center;justify-content:center;width:38px;height:38px;background:var(--accent);border-radius:4px}
+  .social a:hover{background:var(--accent-dark)}
+  .social svg{width:20px;height:20px;fill:#fff}
+  .hero{max-width:1060px;margin:0 auto;padding:44px 20px 8px}
+  .hero h1{font-size:42px;line-height:1.12;font-weight:900;max-width:720px}
+  .hero p{margin-top:14px;font-size:18px;color:var(--muted);max-width:640px}
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+  .btn{display:inline-block;padding:15px 26px;font-size:17px;font-weight:800;text-decoration:none;border-radius:4px;border:2px solid var(--charcoal)}
+  .btn-fill{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn-fill:hover{background:var(--accent-dark)}
+  .btn-line{background:transparent;color:var(--charcoal)}
+  .btn-line:hover{background:var(--charcoal);color:#fff}
+  section{max-width:1060px;margin:0 auto;padding:38px 20px}
+  h2{font-size:28px;font-weight:900;margin-bottom:8px}
+  .sub{color:var(--muted);max-width:640px;margin-bottom:22px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .step{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--accent);padding:18px;border-radius:4px}
+  .step b{display:block;font-size:15px;margin-bottom:6px}
+  .step .n{font-size:26px;font-weight:900;color:var(--accent)}
+  .step p{color:var(--muted);font-size:15px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+  .tile{background:var(--card);border:1px solid var(--line);padding:13px 15px;font-weight:700;border-radius:4px}
+  form{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:24px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:640px){.grid{grid-template-columns:1fr}.hero h1{font-size:32px}}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field.full{grid-column:1 / -1}
+  label{font-weight:700;font-size:14px}
+  label .req{color:var(--accent)}
+  input[type=text],input[type=tel],input[type=email],select,textarea{padding:11px 12px;border:1px solid #b9ac9c;border-radius:4px;font-size:16px;font-family:inherit;background:#fff;width:100%}
+  textarea{min-height:90px;resize:vertical}
+  .checks{display:flex;flex-wrap:wrap;gap:8px}
+  .checks label{display:flex;align-items:center;gap:7px;font-weight:400;font-size:14px;border:1px solid var(--line);border-radius:20px;padding:7px 13px;cursor:pointer;background:#fff}
+  .checks input{accent-color:var(--accent)}
+  .radios{display:flex;flex-wrap:wrap;gap:8px}
+  .radios label{display:flex;align-items:center;gap:7px;font-weight:400;font-size:14px;border:1px solid var(--line);border-radius:20px;padding:7px 13px;cursor:pointer;background:#fff}
+  .radios input{accent-color:var(--accent)}
+  .fsec{font-size:16px;font-weight:900;text-transform:uppercase;letter-spacing:1px;margin:22px 0 4px;color:var(--charcoal)}
+  .fsec:first-child{margin-top:0}
+  .submit{margin-top:24px;background:var(--accent);color:#fff;border:none;padding:15px 30px;font-size:17px;font-weight:800;border-radius:4px;cursor:pointer;width:100%}
+  .submit:hover{background:var(--accent-dark)}
+  .fineprint{font-size:13px;color:var(--muted);margin-top:12px}
+  .thanks{display:none;background:#eef7ee;border:1px solid #9dc49d;border-radius:4px;padding:22px;font-size:16px}
+  .costs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:640px){.costs{grid-template-columns:1fr}}
+  .cost{padding:22px;border-radius:4px;border:1px solid var(--line);background:var(--card)}
+  .cost.dark{background:var(--charcoal);color:#fff;border-color:var(--charcoal)}
+  .cost h3{font-size:19px;margin-bottom:8px}
+  .cost p{font-size:15px;color:var(--muted)}
+  .cost.dark p{color:#cfc6ba}
+  footer{background:var(--charcoal);color:#cfc6ba;margin-top:20px}
+  .foot-in{max-width:1060px;margin:0 auto;padding:28px 20px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+  footer .brand{color:#fff;font-size:22px}
+  footer a{color:#f58a4c;text-decoration:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head-in">
+    <div class="brand">Rueda <span>Jobs</span><small>Skilled trades</small></div>
+    <div class="social">
+      <a href="https://www.instagram.com/ruedajobs" target="_blank" rel="noopener" aria-label="Rueda Jobs on Instagram">
+        <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-10.4a1.4 1.4 0 1 0 0-2.9 1.4 1.4 0 0 0 0 2.9z"/></svg>
+      </a>
+      <a href="https://www.tiktok.com/@ruedatravel" target="_blank" rel="noopener" aria-label="Rueda Jobs on TikTok">
+        <svg viewBox="0 0 24 24"><path d="M16.6 3c.4 2.1 1.8 3.6 4 3.9v3c-1.6 0-3-.5-4-1.3v6.6a5.9 5.9 0 1 1-5.9-5.9c.3 0 .7 0 1 .1v3.1a2.8 2.8 0 1 0 1.9 2.7V3h3z"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="stripe"></div>
+</header>
+
+<div class="hero">
+  <h1>Trades workers and the companies hiring them, in one place.</h1>
+  <p>Rueda Jobs matches skilled trades workers with companies that need them. Tell us what you do, or tell us who you need. We make the introduction.</p>
+  <div class="cta-row">
+    <a class="btn btn-fill" href="#worker-form">I need work</a>
+    <a class="btn btn-line" href="#employer-form">I need workers</a>
+  </div>
+</div>
+
+<section>
+  <h2>How it works</h2>
+  <p class="sub">No job board accounts, no subscriptions, no cut of anyone's pay.</p>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><b>Send the form</b><p>Workers send one form with their trade, experience, and pay needs. Companies send one form with who they need.</p></div>
+    <div class="step"><span class="n">2</span><b>We match by hand</b><p>We read every form and match workers to companies by trade, experience, pay, and start date.</p></div>
+    <div class="step"><span class="n">3</span><b>You talk direct</b><p>We introduce you and step back. The company hires the worker direct. No temp agency in the middle.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Trades we cover</h2>
+  <p class="sub">If your trade is close to one of these, send the form anyway and explain in the notes.</p>
+  <div class="tiles">
+    <div class="tile">Low voltage and security systems</div>
+    <div class="tile">Electrical</div>
+    <div class="tile">Plumbing</div>
+    <div class="tile">HVAC</div>
+    <div class="tile">Concrete and flatwork</div>
+    <div class="tile">Roofing</div>
+    <div class="tile">Welding</div>
+    <div class="tile">Carpentry</div>
+    <div class="tile">Painting</div>
+    <div class="tile">Equipment operator</div>
+    <div class="tile">General labor / apprentice</div>
+  </div>
+</section>
+
+<section id="worker-form">
+  <h2>I need work</h2>
+  <p class="sub">Workers pay nothing, ever. Fill this out once and we will contact you when a company matches what you are looking for.</p>
+  <form id="wf" novalidate>
+    <div class="fsec">About you</div>
+    <div class="grid">
+      <div class="field"><label>Full name <span class="req">*</span></label><input type="text" name="entry.731497313" required></div>
+      <div class="field"><label>Cell phone <span class="req">*</span></label><input type="tel" name="entry.1233014659" required></div>
+      <div class="field"><label>Email</label><input type="email" name="entry.863315848"></div>
+      <div class="field"><label>City and state where you live <span class="req">*</span></label><input type="text" name="entry.1345369986" required></div>
+      <div class="field"><label>ZIP code</label><input type="text" name="entry.1994667529"></div>
+      <div class="field"><label>Are you 18 or older? <span class="req">*</span></label>
+        <div class="radios">
+          <label><input type="radio" name="entry.1590120880" value="Yes" required> Yes</label>
+          <label><input type="radio" name="entry.1590120880" value="No"> No</label>
+        </div></div>
+      <div class="field"><label>Are you authorized to work in the United States? <span class="req">*</span></label>
+        <div class="radios">
+          <label><input type="radio" name="entry.51504540" value="Yes" required> Yes</label>
+          <label><input type="radio" name="entry.51504540" value="No"> No</label>
+        </div></div>
+      <div class="field"><label>What languages do you speak?</label>
+        <div class="checks">
+          <label><input type="checkbox" name="entry.412277813" value="English"> English</label>
+          <label><input type="checkbox" name="entry.412277813" value="Spanish"> Spanish</label>
+          <label><input type="checkbox" name="entry.412277813" value="Both fluently"> Both fluently</label>
+          <label><input type="checkbox" name="entry.412277813" value="Another language"> Another language</label>
+        </div></div>
+    </div>
+
+    <div class="fsec">The work</div>
+    <div class="grid">
+      <div class="field full"><label>Which trades are you interested in?</label>
+        <div class="checks">
+          <label><input type="checkbox" name="entry.1243625846" value="Concrete"> Concrete</label>
+          <label><input type="checkbox" name="entry.1243625846" value="Roofing"> Roofing</label>
+          <label><input type="checkbox" name="entry.1243625846" value="Painting"> Painting</label>
+          <label><input type="checkbox" name="entry.1243625846" value="HVAC"> HVAC</label>
+          <label><input type="checkbox" name="entry.1243625846" value="Plumbing"> Plumbing</label>
+          <label><input type="checkbox" name="entry.1243625846" value="Electrical"> Electrical</label>
+          <label><input type="checkbox" name="entry.1243625846" value="Landscaping"> Landscaping</label>
+          <label><input type="checkbox" name="entry.1243625846" value="Welding"> Welding</label>
+          <label><input type="checkbox" name="entry.1243625846" value="Flooring"> Flooring</label>
+          <label><input type="checkbox" name="entry.1243625846" value="Fencing"> Fencing</label>
+          <label><input type="checkbox" name="entry.1243625846" value="Garage doors"> Garage doors</label>
+          <label><input type="checkbox" name="entry.1243625846" value="Pest control"> Pest control</label>
+          <label><input type="checkbox" name="entry.1243625846" value="General labor"> General labor</label>
+          <label><input type="checkbox" name="entry.1243625846" value="Not sure yet"> Not sure yet</label>
+        </div></div>
+      <div class="field"><label>How much experience do you have? <span class="req">*</span></label>
+        <select name="entry.835563640" required>
+          <option value="">Choose one</option>
+          <option>None, I am starting out</option>
+          <option>Less than 1 year</option>
+          <option>1 to 2 years</option>
+          <option>3 to 5 years</option>
+          <option>More than 5 years</option>
+        </select></div>
+      <div class="field"><label>What is your current or most recent job?</label><input type="text" name="entry.659511433"></div>
+      <div class="field"><label>Pay you are looking for, per hour</label>
+        <select name="entry.1923963549">
+          <option value="">Choose one</option>
+          <option>Under $14</option>
+          <option>$14 to $16</option>
+          <option>$17 to $19</option>
+          <option>$20 to $24</option>
+          <option>$25 to $29</option>
+          <option>$30 to $39</option>
+          <option>$40 plus</option>
+          <option>I am flexible</option>
+        </select></div>
+    </div>
+
+    <div class="fsec">Credentials</div>
+    <div class="grid">
+      <div class="field"><label>Do you have a valid driver's license?</label>
+        <div class="radios">
+          <label><input type="radio" name="entry.867726464" value="Yes"> Yes</label>
+          <label><input type="radio" name="entry.867726464" value="No"> No</label>
+        </div></div>
+      <div class="field"><label>Do you have your own transportation to get to job sites?</label>
+        <div class="radios">
+          <label><input type="radio" name="entry.1061694754" value="Yes"> Yes</label>
+          <label><input type="radio" name="entry.1061694754" value="No"> No</label>
+        </div></div>
+      <div class="field full"><label>Licenses and certifications</label>
+        <div class="checks">
+          <label><input type="checkbox" name="entry.1352462167" value="Journeyman electrician"> Journeyman electrician</label>
+          <label><input type="checkbox" name="entry.1352462167" value="Journeyman plumber"> Journeyman plumber</label>
+          <label><input type="checkbox" name="entry.1352462167" value="CDL"> CDL</label>
+          <label><input type="checkbox" name="entry.1352462167" value="CDL with hazmat"> CDL with hazmat</label>
+          <label><input type="checkbox" name="entry.1352462167" value="EPA 608"> EPA 608</label>
+          <label><input type="checkbox" name="entry.1352462167" value="OSHA 10"> OSHA 10</label>
+          <label><input type="checkbox" name="entry.1352462167" value="OSHA 30"> OSHA 30</label>
+          <label><input type="checkbox" name="entry.1352462167" value="Welding certification"> Welding certification</label>
+          <label><input type="checkbox" name="entry.1352462167" value="None of these"> None of these</label>
+        </div></div>
+      <div class="field"><label>Do you own your own hand tools?</label>
+        <div class="radios">
+          <label><input type="radio" name="entry.526124869" value="Yes"> Yes</label>
+          <label><input type="radio" name="entry.526124869" value="Some"> Some</label>
+          <label><input type="radio" name="entry.526124869" value="No"> No</label>
+        </div></div>
+    </div>
+
+    <div class="fsec">Availability</div>
+    <div class="grid">
+      <div class="field"><label>When can you start?</label>
+        <select name="entry.1822244425">
+          <option value="">Choose one</option>
+          <option>Immediately</option>
+          <option>Within 2 weeks</option>
+          <option>I am employed and need to give notice</option>
+          <option>Just looking for now</option>
+        </select></div>
+      <div class="field"><label>Can you work weekends or out of town when a job needs it?</label>
+        <div class="radios">
+          <label><input type="radio" name="entry.2130645644" value="Yes to both"> Yes to both</label>
+          <label><input type="radio" name="entry.2130645644" value="Weekends only"> Weekends only</label>
+          <label><input type="radio" name="entry.2130645644" value="Neither"> Neither</label>
+        </div></div>
+      <div class="field"><label>Are you willing to move for a job? <span class="req">*</span></label>
+        <div class="radios">
+          <label><input type="radio" name="entry.995514284" value="Yes" required> Yes</label>
+          <label><input type="radio" name="entry.995514284" value="No"> No</label>
+        </div></div>
+      <div class="field"><label>Weekend and side jobs</label>
+        <div class="checks">
+          <label><input type="checkbox" name="entry.595269722" value="Yes"> I am open to weekend and side jobs in El Paso (concrete finishing)</label>
+        </div></div>
+      <div class="field"><label>Link to your resume (Google Drive, Dropbox, or similar)</label><input type="text" name="entry.263179745"></div>
+      <div class="field"><label>How did you find this form?</label>
+        <select name="entry.996858292">
+          <option value="">Choose one</option>
+          <option>A Rueda Works video</option>
+          <option>TikTok</option>
+          <option>Instagram</option>
+          <option>YouTube</option>
+          <option>A friend</option>
+          <option>A company sent me</option>
+          <option>Other</option>
+        </select></div>
+    </div>
+
+    <button class="submit" type="submit">Send my form</button>
+    <p class="fineprint">Your information goes to Rueda Jobs only. We share it with a company only when we are matching you to a real opening.</p>
+  </form>
+  <div class="thanks" id="wf-thanks"><b>Got it.</b> Your form is in. We will contact you when a company matches your trade, experience, and pay needs.</div>
+</section>
+
+<section id="employer-form">
+  <h2>I need workers</h2>
+  <p class="sub">Posting a need is free. You pay one flat placement fee per hire, only when a worker we sent is hired. The fee is set by trade and experience and agreed with you before the worker starts.</p>
+  <form id="ef" novalidate>
+    <div class="grid">
+      <div class="field"><label>Company name <span class="req">*</span></label><input type="text" name="entry.980711953" required></div>
+      <div class="field"><label>Contact name <span class="req">*</span></label><input type="text" name="entry.1244488394" required></div>
+      <div class="field"><label>Phone <span class="req">*</span></label><input type="tel" name="entry.596539069" required></div>
+      <div class="field"><label>Email <span class="req">*</span></label><input type="email" name="entry.474861595" required></div>
+      <div class="field"><label>Where is the work? (city and state) <span class="req">*</span></label><input type="text" name="entry.2109213388" required></div>
+      <div class="field"><label>How many workers do you need? <span class="req">*</span></label><input type="text" name="entry.1835090503" required></div>
+      <div class="field full"><label>What trades do you need?</label>
+        <div class="checks">
+          <label><input type="checkbox" name="entry.861746446" value="Low voltage and security systems"> Low voltage and security systems</label>
+          <label><input type="checkbox" name="entry.861746446" value="Electrical"> Electrical</label>
+          <label><input type="checkbox" name="entry.861746446" value="Plumbing"> Plumbing</label>
+          <label><input type="checkbox" name="entry.861746446" value="HVAC"> HVAC</label>
+          <label><input type="checkbox" name="entry.861746446" value="Concrete and flatwork"> Concrete and flatwork</label>
+          <label><input type="checkbox" name="entry.861746446" value="Roofing"> Roofing</label>
+          <label><input type="checkbox" name="entry.861746446" value="Welding"> Welding</label>
+          <label><input type="checkbox" name="entry.861746446" value="Carpentry"> Carpentry</label>
+          <label><input type="checkbox" name="entry.861746446" value="Painting"> Painting</label>
+          <label><input type="checkbox" name="entry.861746446" value="Equipment operator"> Equipment operator</label>
+          <label><input type="checkbox" name="entry.861746446" value="General labor / apprentice"> General labor / apprentice</label>
+        </div></div>
+      <div class="field"><label>Experience level needed <span class="req">*</span></label>
+        <div class="radios">
+          <label><input type="radio" name="entry.1101945252" value="Apprentice / entry level" required> Apprentice / entry level</label>
+          <label><input type="radio" name="entry.1101945252" value="Experienced"> Experienced</label>
+          <label><input type="radio" name="entry.1101945252" value="Licensed / journeyman"> Licensed / journeyman</label>
+          <label><input type="radio" name="entry.1101945252" value="A mix"> A mix</label>
+        </div></div>
+      <div class="field"><label>Pay range you offer (per hour)</label><input type="text" name="entry.2067943815"></div>
+      <div class="field"><label>When do you need them? <span class="req">*</span></label>
+        <div class="radios">
+          <label><input type="radio" name="entry.762236748" value="Right away" required> Right away</label>
+          <label><input type="radio" name="entry.762236748" value="In the next few weeks"> In the next few weeks</label>
+          <label><input type="radio" name="entry.762236748" value="Next month or later"> Next month or later</label>
+          <label><input type="radio" name="entry.762236748" value="Just building a list for now"> Just building a list for now</label>
+        </div></div>
+      <div class="field"><label>Can you help pay a worker's moving costs? <span class="req">*</span></label>
+        <div class="radios">
+          <label><input type="radio" name="entry.605901173" value="Yes" required> Yes</label>
+          <label><input type="radio" name="entry.605901173" value="No"> No</label>
+          <label><input type="radio" name="entry.605901173" value="Maybe, depends on the worker"> Maybe, depends on the worker</label>
+        </div></div>
+      <div class="field full"><label>Incentives you offer</label>
+        <div class="checks">
+          <label><input type="checkbox" name="entry.433003460" value="Sign on bonus"> Sign on bonus</label>
+          <label><input type="checkbox" name="entry.433003460" value="Per diem"> Per diem</label>
+          <label><input type="checkbox" name="entry.433003460" value="Company truck"> Company truck</label>
+          <label><input type="checkbox" name="entry.433003460" value="Tools provided"> Tools provided</label>
+          <label><input type="checkbox" name="entry.433003460" value="Overtime available"> Overtime available</label>
+        </div></div>
+      <div class="field full"><label>Anything else we should know?</label><textarea name="entry.985309782"></textarea></div>
+    </div>
+    <button class="submit" type="submit">Send my request</button>
+    <p class="fineprint">Your request goes to Rueda Jobs only. We will contact you to talk through the opening and the fee before we send anyone.</p>
+  </form>
+  <div class="thanks" id="ef-thanks"><b>Got it.</b> Your request is in. We will contact you to talk through the opening before we send any workers.</div>
+</section>
+
+<section>
+  <h2>More openings</h2>
+  <p class="sub">Big employers post their openings on their own sites. These links go straight to the source. Rueda Jobs did not post these jobs and does not get paid for them. We list them so you can see everything open around you in one stop.</p>
+  <div class="tiles">
+    <div class="tile"><a href="https://www.epelectric.com/company/careers" target="_blank" rel="noopener">El Paso Electric</a><br><span style="font-weight:400;color:var(--muted);font-size:14px">Lineworkers, mechanics, plant and field crews</span></div>
+    <div class="tile"><a href="https://www.epwater.org/careers" target="_blank" rel="noopener">El Paso Water</a><br><span style="font-weight:400;color:var(--muted);font-size:14px">Utility technicians, pipe layers, plant operators, trades helpers. This page also routes to the full City of El Paso job list</span></div>
+    <div class="tile"><a href="https://careers.homedepot.com/?sccss=1&ver=d0ffd53fe38b35649ed738ad81261891" target="_blank" rel="noopener">The Home Depot</a><br><span style="font-weight:400;color:var(--muted);font-size:14px">Stores, distribution centers, and Pro services</span></div>
+    <div class="tile"><a href="https://www.workintexas.com" target="_blank" rel="noopener">WorkInTexas</a><br><span style="font-weight:400;color:var(--muted);font-size:14px">The Texas Workforce Commission job board. State and local government jobs plus thousands of private openings across Texas</span></div>
+  </div>
+  <p class="fineprint">Links checked December 8, 2026. Openings change daily, so check the source for the current list. Want us to match you instead of searching on your own? <a href="#worker-form">Send the worker form</a>.</p>
+</section>
+
+<section>
+  <h2>Resources for workers</h2>
+  <p class="sub">Straight answers to the questions we hear most.</p>
+  <div class="steps">
+    <div class="step"><b><a href="electrician-pay-by-city.html">Electrician pay by city</a></b><p>El Paso pays less per hour than Dallas, Phoenix, and Denver. Measured against what it costs to live in each city, the El Paso electrician comes out ahead. See the numbers and the formula we use on every job.</p></div>
+    <div class="step"><b>The pay ladder is real</b><p>In most trades your pay roughly doubles inside your first four years if you stay and do good work. Helpers start at the bottom, then raises come at 90 days, one year, and two years as you pick up skills. The top of the ladder is the licensed journeyman, and foremen earn past that. When a company will not tell you its ladder, that tells you something.</p></div>
+    <div class="step"><b>Licenses that pay</b><p>A Texas journeyman electrician license through TDLR takes about 8,000 hours of on the job training under a master electrician, then the exam. In New Mexico, low voltage work runs through the ES licenses at the Construction Industries Division, and fire alarm work also needs a State Fire Marshal certificate of fitness. Ask any company if it pays for your license exams and whether training time is on the clock. Good ones do.</p></div>
+    <div class="step"><b>What companies ask us for</b><p>Experience matters, but companies hire attitude and reliability at the entry level every week. A valid driver's license, your own transportation, and basic hand tools put you ahead of most applicants. Certifications like OSHA 10 and OSHA 30 are cheap to get and show up on almost every posting.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>What it costs</h2>
+  <div class="costs">
+    <div class="cost"><h3>Workers: nothing</h3><p>Sending the form is free and stays free. We never take a cut of your pay. The company that hires you pays us, not you.</p></div>
+    <div class="cost dark"><h3>Companies: one flat fee per hire</h3><p>You pay only when a worker we sent is hired. One flat fee set by trade and experience, agreed before the worker starts. No temp agency, no hourly markup, no subscription.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-in">
+    <div class="brand">Rueda <span>Jobs</span></div>
+    <div>ruedajobs.com</div>
+    <div class="social">
+      <a href="https://www.instagram.com/ruedajobs" target="_blank" rel="noopener" aria-label="Rueda Jobs on Instagram">
+        <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-10.4a1.4 1.4 0 1 0 0-2.9 1.4 1.4 0 0 0 0 2.9z"/></svg>
+      </a>
+      <a href="https://www.tiktok.com/@ruedatravel" target="_blank" rel="noopener" aria-label="Rueda Jobs on TikTok">
+        <svg viewBox="0 0 24 24"><path d="M16.6 3c.4 2.1 1.8 3.6 4 3.9v3c-1.6 0-3-.5-4-1.3v6.6a5.9 5.9 0 1 1-5.9-5.9c.3 0 .7 0 1 .1v3.1a2.8 2.8 0 1 0 1.9 2.7V3h3z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+function wireForm(formId, thanksId, endpoint){
+  var form = document.getElementById(formId);
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!form.checkValidity()){ form.reportValidity(); return; }
+    var data = new URLSearchParams();
+    new FormData(form).forEach(function(v,k){ data.append(k,v); });
+    fetch(endpoint, {method:'POST', mode:'no-cors', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:data.toString()})
+      .then(function(){ showThanks(); })
+      .catch(function(){ showThanks(); });
+    function showThanks(){
+      form.style.display = 'none';
+      document.getElementById(thanksId).style.display = 'block';
+      document.getElementById(thanksId).scrollIntoView({behavior:'smooth', block:'center'});
+    }
+  });
+}
+wireForm('wf','wf-thanks','https://docs.google.com/forms/d/e/1FAIpQLSdtA2XRzDMfd3htHJC9gVhkggTy45Cn0cJuNKUx72S0OfaQHA/formResponse');
+wireForm('ef','ef-thanks','https://docs.google.com/forms/d/e/1FAIpQLSdxf7TAnQ02fEYTfQcha8rn4NjoU0t0SONhnD_Am5Ysu08H7w/formResponse');
+</script>
+</body>
+</html>
