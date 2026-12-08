@@ -39,6 +39,12 @@
   footer a{color:#f58a4c;text-decoration:none}
   @media (max-width:640px){h1{font-size:28px}table{font-size:13px}th,td{padding:8px}}
 </style>
+<style>
+.sortrow{display:flex;gap:8px;align-items:center;margin:0 0 10px;flex-wrap:wrap}
+.sortrow span{font-weight:700;font-size:.92rem;color:#4a3f30}
+.sortbtn{background:#fff;border:2px solid #221c15;border-radius:99px;font-family:inherit;font-weight:700;font-size:.9rem;padding:7px 14px;cursor:pointer}
+.sortbtn.on{background:#221c15;color:#fdf8ee}
+</style>
 </head>
 <body>
 
@@ -54,7 +60,7 @@
   <h1>Pay by city: the dollar is only half the story</h1>
   <p class="lede">San Francisco pays electricians $44.63 an hour at the median, the highest number on this page. El Paso pays $23.14. But pay is not the same as getting ahead. What matters is how far the wage goes where you live.</p>
 
-  <p>Every Rueda Works episode asks companies the same pay questions, and every answer gets measured against the cost of living in that city. Here is that math for five trades in twelve cities, using federal wage data and the MIT Living Wage Calculator.</p>
+  <p>Every pay figure here gets measured against the cost of living in that city. Here is that math for five trades in twelve cities, using federal wage data and the MIT Living Wage Calculator.</p>
 
   <div class="formula">
     <b>The formula we use on every job:</b><br>
@@ -64,7 +70,8 @@
   <p>Median pay is the middle of the trade: half of workers earn more, half earn less. The living wage is what one adult with no kids needs to earn per hour to cover basic costs in that county, per MIT.</p>
 
   <h2>Electricians</h2>
-  <table>
+  <div class="sortrow"><span>Sort cities by median pay:</span><button class="sortbtn" data-dir="desc">Highest first</button><button class="sortbtn" data-dir="asc">Lowest first</button></div>
+<table>
     <tr><th>City</th><th class="num">Median pay</th><th class="num">Average pay</th><th class="num">Living wage, 1 adult</th><th class="num">Pay ÷ living wage</th></tr>
     <tr class="hl"><td>El Paso, TX</td><td class="num">$23.14</td><td class="num">$25.07</td><td class="num">$18.54</td><td class="num">1.25×</td></tr>
     <tr><td>Las Cruces, NM</td><td class="num">$25.95</td><td class="num">$26.30</td><td class="num">$20.23</td><td class="num">1.28×</td></tr>
@@ -80,7 +87,8 @@
     <tr><td>San Jose, CA</td><td class="num">$43.77</td><td class="num">$47.91</td><td class="num">$38.00</td><td class="num">1.15×</td></tr>
   </table>
   <h2>Plumbers and pipefitters</h2>
-  <table>
+  <div class="sortrow"><span>Sort cities by median pay:</span><button class="sortbtn" data-dir="desc">Highest first</button><button class="sortbtn" data-dir="asc">Lowest first</button></div>
+<table>
     <tr><th>City</th><th class="num">Median pay</th><th class="num">Average pay</th><th class="num">Living wage, 1 adult</th><th class="num">Pay ÷ living wage</th></tr>
     <tr class="hl"><td>El Paso, TX</td><td class="num">$25.75</td><td class="num">$27.05</td><td class="num">$18.54</td><td class="num">1.39×</td></tr>
     <tr><td>Las Cruces, NM</td><td class="num">$26.23</td><td class="num">$27.02</td><td class="num">$20.23</td><td class="num">1.30×</td></tr>
@@ -96,7 +104,8 @@
     <tr><td>San Jose, CA</td><td class="num">$51.71</td><td class="num">$54.94</td><td class="num">$38.00</td><td class="num">1.36×</td></tr>
   </table>
   <h2>HVAC technicians</h2>
-  <table>
+  <div class="sortrow"><span>Sort cities by median pay:</span><button class="sortbtn" data-dir="desc">Highest first</button><button class="sortbtn" data-dir="asc">Lowest first</button></div>
+<table>
     <tr><th>City</th><th class="num">Median pay</th><th class="num">Average pay</th><th class="num">Living wage, 1 adult</th><th class="num">Pay ÷ living wage</th></tr>
     <tr class="hl"><td>El Paso, TX</td><td class="num">$22.73</td><td class="num">$23.70</td><td class="num">$18.54</td><td class="num">1.23×</td></tr>
     <tr><td>Las Cruces, NM</td><td class="num">$23.87</td><td class="num">$25.26</td><td class="num">$20.23</td><td class="num">1.18×</td></tr>
@@ -112,7 +121,8 @@
     <tr><td>San Jose, CA</td><td class="num">$39.45</td><td class="num">$43.89</td><td class="num">$38.00</td><td class="num">1.04×</td></tr>
   </table>
   <h2>Welders</h2>
-  <table>
+  <div class="sortrow"><span>Sort cities by median pay:</span><button class="sortbtn" data-dir="desc">Highest first</button><button class="sortbtn" data-dir="asc">Lowest first</button></div>
+<table>
     <tr><th>City</th><th class="num">Median pay</th><th class="num">Average pay</th><th class="num">Living wage, 1 adult</th><th class="num">Pay ÷ living wage</th></tr>
     <tr class="hl"><td>El Paso, TX</td><td class="num">$21.63</td><td class="num">$22.01</td><td class="num">$18.54</td><td class="num">1.17×</td></tr>
     <tr><td>Las Cruces, NM</td><td class="num">$22.85</td><td class="num">$25.07</td><td class="num">$20.23</td><td class="num">1.13×</td></tr>
@@ -128,7 +138,8 @@
     <tr><td>San Jose, CA</td><td class="num">$30.84</td><td class="num">$33.23</td><td class="num">$38.00</td><td class="num">0.81×</td></tr>
   </table>
   <h2>Concrete finishers</h2>
-  <table>
+  <div class="sortrow"><span>Sort cities by median pay:</span><button class="sortbtn" data-dir="desc">Highest first</button><button class="sortbtn" data-dir="asc">Lowest first</button></div>
+<table>
     <tr><th>City</th><th class="num">Median pay</th><th class="num">Average pay</th><th class="num">Living wage, 1 adult</th><th class="num">Pay ÷ living wage</th></tr>
     <tr class="hl"><td>El Paso, TX</td><td class="num">$20.16</td><td class="num">$20.62</td><td class="num">$18.54</td><td class="num">1.09×</td></tr>
     <tr><td>Las Cruces, NM</td><td class="num">$21.72</td><td class="num">$21.58</td><td class="num">$20.23</td><td class="num">1.07×</td></tr>
@@ -164,5 +175,24 @@
   </div>
 </footer>
 
+<script>
+document.querySelectorAll(".sortrow").forEach(function(bar){
+  var table = bar.nextElementSibling;
+  if (!table || table.tagName !== "TABLE") return;
+  bar.querySelectorAll(".sortbtn").forEach(function(btn){
+    btn.onclick = function(){
+      var rows = Array.prototype.slice.call(table.querySelectorAll("tr"));
+      var head = rows.shift();
+      rows.sort(function(a, b){
+        var av = parseFloat(a.cells[1].textContent.replace(/[^0-9.]/g, ""));
+        var bv = parseFloat(b.cells[1].textContent.replace(/[^0-9.]/g, ""));
+        return btn.dataset.dir === "desc" ? bv - av : av - bv;
+      });
+      rows.forEach(function(r){ table.appendChild(r); });
+      bar.querySelectorAll(".sortbtn").forEach(function(b){ b.classList.toggle("on", b === btn); });
+    };
+  });
+});
+</script>
 </body>
 </html>
