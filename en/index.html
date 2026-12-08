@@ -475,6 +475,26 @@
       }
       /* ---------- Bootcamp (hero card) ---------- */
       .bootcamp-sec { margin-bottom: 30px; }
+      .ruedajobs-sec { margin-bottom: 30px; }
+      .ruedajobs {
+        position: relative;
+        display: block;
+        background: #241d12;
+        color: #f7f3e8;
+        border: 1.5px solid #bc4309;
+        border-radius: 20px;
+        padding: 28px 24px;
+        text-decoration: none;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+      .ruedajobs:hover { transform: translateY(-2px); }
+      .ruedajobs:active { transform: translateY(0); }
+      .ruedajobs:focus-visible { outline: 3px solid #bc4309; outline-offset: 3px; }
+      .ruedajobs .bootcamp-eyebrow { color: #f58a4c; }
+      .ruedajobs .bootcamp-cta { background: #bc4309; color: #fff; }
+
       .bootcamp {
         position: relative;
         display: block;
@@ -523,6 +543,7 @@
       .bootcamp-cta svg { width: 16px; height: 16px; }
       @media (max-width: 420px) {
         .bootcamp { padding: 24px 18px; }
+        .ruedajobs { padding: 24px 18px; }
         .bootcamp-title { font-size: 1.7rem; }
         .bootcamp-cta { display: flex; justify-content: center; }
       }
@@ -559,6 +580,14 @@
             <span class="bootcamp-title">Twelve Months to Takeoff</span>
             <span class="bootcamp-desc">The full course, a private community, and 12 months of mentorship. Open now.</span>
             <span class="bootcamp-cta">Join the Bootcamp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </section>
+        <section class="ruedajobs-sec" aria-label="Rueda Jobs">
+          <a class="ruedajobs" href="https://ruedajobs.com" target="_blank" rel="noopener">
+            <span class="bootcamp-eyebrow">Rueda Jobs</span>
+            <span class="bootcamp-title">Skilled trades jobs</span>
+            <span class="bootcamp-desc">Find trade work or hire workers. Real pay by city, plus the contractors hiring now.</span>
+            <span class="bootcamp-cta">Visit Rueda Jobs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
         </section>
 
